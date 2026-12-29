@@ -43,18 +43,18 @@ else
 			{
 				_pos1 = [(getPosATL _obj select 0),(getPosATL _obj select 1),0];
 			};
-			_bb = (((boundingBox _obj select 1) select 0) * (_val select 2));
+			_bb = (((boundingBoxReal _obj select 1) select 0) * (_val select 2));
 			_model = (_entry select 5);_pic = (_entry select 4);
 			_obj = createVehicle [(_entry select 0),[0,0,0], [], 0, "NONE"];
 			_obj setdir ((_val select 0) - 90);
 			if((_val select 4) == 0) then
 			{
-				_pos2 = [(_pos1 select 0) + (Sin (_val select 0) * (((boundingBox _obj select 1) select 0) + _bb)),(_pos1 select 1) + (Cos (_val select 0) * (((boundingBox _obj select 1) select 0) + _bb)),0];
+				_pos2 = [(_pos1 select 0) + (Sin (_val select 0) * (((boundingBoxReal _obj select 1) select 0) + _bb)),(_pos1 select 1) + (Cos (_val select 0) * (((boundingBoxReal _obj select 1) select 0) + _bb)),0];
 				_obj setposATL _pos2;_obj setVariable ["xCamAslVal","-100",false];
 			}
 			else
 			{
-				_pos2 = [(_pos1 select 0) + (Sin (_val select 0) * (((boundingBox _obj select 1) select 0) + _bb)),(_pos1 select 1) + (Cos (_val select 0) * (((boundingBox _obj select 1) select 0) + _bb)),(_val select 4)];
+				_pos2 = [(_pos1 select 0) + (Sin (_val select 0) * (((boundingBoxReal _obj select 1) select 0) + _bb)),(_pos1 select 1) + (Cos (_val select 0) * (((boundingBoxReal _obj select 1) select 0) + _bb)),(_val select 4)];
 				_obj setposASL _pos2;_obj setVariable ["xCamAslVal",format["%1",(_val select 4)],false];
 			};
 			if(!(xCam_Sim)) then {_obj allowDamage false;_obj enableSimulation false};

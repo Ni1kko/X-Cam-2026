@@ -23,7 +23,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if((!(xCam_Unit_Selected == xCam_Logic)) || (!(isNull xCam_Mouse_Object))) then
 								{
 									if(isNull xCam_Mouse_Object) then {_obj = xCam_Unit_Selected} else {_obj = xCam_Mouse_Object};
-									if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBox _obj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
+									if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBoxReal _obj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
 									if(xCam_Asl_Mode > 0) then 
 									{
 										xCam_Asl_Value = xCam_Asl_Value  + _size;
@@ -37,7 +37,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								{
 									if(xCam_Brush_Typ == 0) then
 									{
-										if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBox _refObj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
+										if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBoxReal _refObj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
 										if((xCam_Global_Change select 1) == 0) then {xCam_Global_Change set[1,((xCam_Global_Change select 1) + _size)]};
 										{
 											_data = call compile (_x getvariable "xCamObjData");
@@ -64,7 +64,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if(!(xCam_Unit_Selected == xCam_Logic)) then
 								{
 									_data = direction xCam_Unit_Selected;
-									_pos = [((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
+									_pos = [((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
 									xCam_Logic setPosATL _pos;
 									if(!(format["%1",(xCam_Unit_Selected getvariable "xCamAslVal")] in ["<null>","any"])) then
 									{
@@ -101,7 +101,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 										else
 										{
 											_apos = [((_refObj modelToWorld [0,0,0]) select 0),((_refObj modelToWorld [0,0,0]) select 1),0] call KK_fPositionToString;
-											_cpos = [((_refObj modelToWorld [0,((((boundingBox _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((_refObj modelToWorld [0,((((boundingBox _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0] call KK_fPositionToString;
+											_cpos = [((_refObj modelToWorld [0,((((boundingBoxReal _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((_refObj modelToWorld [0,((((boundingBoxReal _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0] call KK_fPositionToString;
 											{
 												if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
 												{
@@ -131,7 +131,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if(!(xCam_Unit_Selected == xCam_Logic)) then
 								{
 									_data = direction xCam_Unit_Selected;
-									_pos = [((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
+									_pos = [((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
 									xCam_Logic setPosATL _pos;
 									if(!(format["%1",(xCam_Unit_Selected getvariable "xCamAslVal")] in ["<null>","any"])) then
 									{
@@ -168,7 +168,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 										else
 										{
 											_apos = [((_refObj modelToWorld [0,0,0]) select 0),((_refObj modelToWorld [0,0,0]) select 1),0] call KK_fPositionToString;
-											_cpos = [((_refObj modelToWorld [((((boundingBox _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((_refObj modelToWorld [((((boundingBox _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0] call KK_fPositionToString;
+											_cpos = [((_refObj modelToWorld [((((boundingBoxReal _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((_refObj modelToWorld [((((boundingBoxReal _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0] call KK_fPositionToString;
 											{
 												if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
 												{
@@ -198,7 +198,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if(!(xCam_Unit_Selected == xCam_Logic)) then
 								{
 									_data = direction xCam_Unit_Selected;
-									_pos = [((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
+									_pos = [((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
 									xCam_Logic setPosATL _pos;
 									if(!(format["%1",(xCam_Unit_Selected getvariable "xCamAslVal")] in ["<null>","any"])) then
 									{
@@ -235,7 +235,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 										else
 										{
 											_apos = [((_refObj modelToWorld [0,0,0]) select 0),((_refObj modelToWorld [0,0,0]) select 1),0] call KK_fPositionToString;
-											_cpos = [((_refObj modelToWorld [0,-((((boundingBox _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((_refObj modelToWorld [0,-((((boundingBox _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0] call KK_fPositionToString;
+											_cpos = [((_refObj modelToWorld [0,-((((boundingBoxReal _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((_refObj modelToWorld [0,-((((boundingBoxReal _refObj select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0] call KK_fPositionToString;
 											{
 												if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
 												{
@@ -265,7 +265,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if(!(xCam_Unit_Selected == xCam_Logic)) then
 								{
 									_data = direction xCam_Unit_Selected;
-									_pos = [((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
+									_pos = [((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
 									xCam_Logic setPosATL _pos;
 									if(!(format["%1",(xCam_Unit_Selected getvariable "xCamAslVal")] in ["<null>","any"])) then
 									{
@@ -302,7 +302,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 										else
 										{
 											_apos = [((_refObj modelToWorld [0,0,0]) select 0),((_refObj modelToWorld [0,0,0]) select 1),0] call KK_fPositionToString;
-											_cpos = [((_refObj modelToWorld [-((((boundingBox _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((_refObj modelToWorld [-((((boundingBox _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0] call KK_fPositionToString;
+											_cpos = [((_refObj modelToWorld [-((((boundingBoxReal _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((_refObj modelToWorld [-((((boundingBoxReal _refObj select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0] call KK_fPositionToString;
 											{
 												if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
 												{
@@ -332,7 +332,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								if((!(xCam_Unit_Selected == xCam_Logic)) || (!(isNull xCam_Mouse_Object))) then
 								{
 									if(isNull xCam_Mouse_Object) then {_obj = xCam_Unit_Selected} else {_obj = xCam_Mouse_Object};
-									if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBox _obj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
+									if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBoxReal _obj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
 									if(xCam_Asl_Mode > 0) then 
 									{
 										xCam_Asl_Value = xCam_Asl_Value  - _size;
@@ -346,7 +346,7 @@ if((count xCam_Selected_Objects > 0) || (!(xCam_Unit_Selected == xCam_Logic))) t
 								{
 									if(xCam_Brush_Typ == 0) then
 									{
-										if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBox _refObj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
+										if((xCam_Key_Para select 5) == 0) then {_size = ((((boundingBoxReal _refObj select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))} else {_size = (xCam_Edit_Values select 19)};
 										if((xCam_Global_Change select 1) == 0) then {xCam_Global_Change set[1,((xCam_Global_Change select 1) + _size)]};
 										{
 											_data = call compile (_x getvariable "xCamObjData");

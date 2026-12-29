@@ -64,11 +64,11 @@ if((dialog) && xCam_nMode == 4) then
 		{
 			if((xCam_Axis_Move select 0) > 0) then
 			{
-				{drawLine3D [xCam_Ref_Obj modelToWorld [-100,0,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [100,0,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+				{drawLine3D [xCam_Ref_Obj modelToWorld [-100,0,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [100,0,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 			}
 			else
 			{
-				{drawLine3D [xCam_Ref_Obj modelToWorld [0,-100,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [0,100,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+				{drawLine3D [xCam_Ref_Obj modelToWorld [0,-100,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [0,100,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 			};
 		};
 		if((xCam_Edit_Values select 13) > 0) then {if(count xCam_Brush_Objects > 0) then {[xCam_Brush_Objects,((xCam_Visual_Val select 4) select 6),[1,1,1]] call xCam_fCalcBoxBoth}};

@@ -15,17 +15,17 @@ if(count _scale == 3) then
 	if(!(isNull xCam_BB_Object)) then {_scale = [1,1,1]};
 	if(!(isNull _curObj)) then
 	{
-		_pos1 = (_curObj modelToWorld [(-((boundingBox _curObj select 1) select 0) * (_scale select 0)),(((boundingBox _curObj select 1) select 1) * (_scale select 1)),(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos2 = (_curObj modelToWorld [(((boundingBox _curObj select 1) select 0) * (_scale select 0)),(((boundingBox _curObj select 1) select 1) * (_scale select 1)),(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos3 = (_curObj modelToWorld [(-((boundingBox _curObj select 1) select 0) * (_scale select 0)),(-((boundingBox _curObj select 1) select 1) * (_scale select 1)),(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos4 = (_curObj modelToWorld [(((boundingBox _curObj select 1) select 0) * (_scale select 0)),(-((boundingBox _curObj select 1) select 1) * (_scale select 1)),(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos5 = (_curObj modelToWorld [(-((boundingBox _curObj select 1) select 0) * (_scale select 0)),(((boundingBox _curObj select 1) select 1) * (_scale select 1)),(-((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos6 = (_curObj modelToWorld [(((boundingBox _curObj select 1) select 0) * (_scale select 0)),(((boundingBox _curObj select 1) select 1) * (_scale select 1)),(-((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos7 = (_curObj modelToWorld [(-((boundingBox _curObj select 1) select 0) * (_scale select 0)),(-((boundingBox _curObj select 1) select 1) * (_scale select 1)),(-((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos8 = (_curObj modelToWorld [(((boundingBox _curObj select 1) select 0) * (_scale select 0)),(-((boundingBox _curObj select 1) select 1) * (_scale select 1)),(-((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos9 = (_curObj modelToWorld [0,((((boundingBox _curObj select 1) select 1) * (_scale select 1)) * 1.5),(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
-		_pos10 = (_curObj modelToWorld [((((boundingBox _curObj select 1) select 0) * (_scale select 1)) * ((xCam_Box_Dir select 1) select 0)),((((boundingBox _curObj select 1) select 1) * (_scale select 1)) * ((xCam_Box_Dir select 1) select 1)),((((boundingBox _curObj select 1) select 2) * (_scale select 2)) * ((xCam_Box_Dir select 1) select 2))]);
-		_pos11 = (_curObj modelToWorld [0,0,(((boundingBox _curObj select 1) select 2) * (_scale select 2))]);
+		_pos1 = (_curObj modelToWorld [(-((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos2 = (_curObj modelToWorld [(((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos3 = (_curObj modelToWorld [(-((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(-((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos4 = (_curObj modelToWorld [(((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(-((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos5 = (_curObj modelToWorld [(-((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(-((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos6 = (_curObj modelToWorld [(((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(-((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos7 = (_curObj modelToWorld [(-((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(-((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(-((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos8 = (_curObj modelToWorld [(((boundingBoxReal _curObj select 1) select 0) * (_scale select 0)),(-((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)),(-((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos9 = (_curObj modelToWorld [0,((((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)) * 1.5),(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
+		_pos10 = (_curObj modelToWorld [((((boundingBoxReal _curObj select 1) select 0) * (_scale select 1)) * ((xCam_Box_Dir select 1) select 0)),((((boundingBoxReal _curObj select 1) select 1) * (_scale select 1)) * ((xCam_Box_Dir select 1) select 1)),((((boundingBoxReal _curObj select 1) select 2) * (_scale select 2)) * ((xCam_Box_Dir select 1) select 2))]);
+		_pos11 = (_curObj modelToWorld [0,0,(((boundingBoxReal _curObj select 1) select 2) * (_scale select 2))]);
 	};
 }
 else

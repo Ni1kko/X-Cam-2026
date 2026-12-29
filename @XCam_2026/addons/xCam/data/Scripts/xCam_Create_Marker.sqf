@@ -19,7 +19,7 @@ if(_mode == 0) then
 			if(format["%1",(_obj getvariable "xCamMarkerData")] in ["<null>","any"]) then
 			{
 				_mo = createmarkerlocal [format["xcam_ma_%1",_obj], (getPosATL _obj)];_mo setMarkerShapelocal "RECTANGLE";_mo setMarkerColorlocal _string;
-				_mo setMarkerSizelocal [((boundingBox _obj select 1) select 0),((boundingBox _obj select 1) select 1)];_mo setMarkerDirlocal (direction _obj);
+				_mo setMarkerSizelocal [((boundingBoxReal _obj select 1) select 0),((boundingBoxReal _obj select 1) select 1)];_mo setMarkerDirlocal (direction _obj);
 				_obj setVariable ["xCamMarkerData",format["xcam_ma_%1",_obj],false];
 			};
 		};
@@ -35,7 +35,7 @@ else
 			if(format["%1",(_obj getvariable "xCamMarkerData")] in ["<null>","any"]) then
 			{
 				_mo = createmarkerlocal [format["xcam_ma_%1",_obj], (getPosATL _obj)];_mo setMarkerShapelocal "RECTANGLE";_mo setMarkerColorlocal _string;
-				_mo setMarkerSizelocal [((boundingBox _obj select 1) select 0),((boundingBox _obj select 1) select 1)];_mo setMarkerDirlocal (direction _obj);
+				_mo setMarkerSizelocal [((boundingBoxReal _obj select 1) select 0),((boundingBoxReal _obj select 1) select 1)];_mo setMarkerDirlocal (direction _obj);
 				_obj setVariable ["xCamMarkerData",format["xcam_ma_%1",_obj],false];
 			};
 		};

@@ -76,11 +76,11 @@ if((dialog) && xCam_nMode == 3) then
 		{
 			if((xCam_Axis_Move select 0) > 0) then
 			{
-				{drawLine3D [xCam_Ref_Obj modelToWorld [-100,0,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [100,0,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+				{drawLine3D [xCam_Ref_Obj modelToWorld [-100,0,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [100,0,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 			}
 			else
 			{
-				{drawLine3D [xCam_Ref_Obj modelToWorld [0,-100,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [0,100,(((boundingBox xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+				{drawLine3D [xCam_Ref_Obj modelToWorld [0,-100,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], xCam_Ref_Obj modelToWorld [0,100,(((boundingBoxReal xCam_Ref_Obj select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 			};
 		};
 		if((xCam_Edit_Values select 13) > 0) then {if(count xCam_Brush_Objects > 0) then {[xCam_Brush_Objects,((xCam_Visual_Val select 4) select 6),[1,1,1]] call xCam_fCalcBoxBoth}};
@@ -134,7 +134,7 @@ if((dialog) && xCam_nMode == 3) then
 							if(count xCam_Axis_Array > 0) then {xCam_unit setPosASL [(xCam_Axis_Array select 0) + (Sin ((direction xCam_unit) + 90) * xCam_Break_Value),(xCam_Axis_Array select 1) + (Cos ((direction xCam_unit) + 90) * xCam_Break_Value),xCam_Asl_Value]};
 						};
 					};
-					{drawLine3D [xCam_unit modelToWorld [-100,0,(((boundingBox xCam_unit select 1) select 2) * _x)], xCam_unit modelToWorld [100,0,(((boundingBox xCam_unit select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+					{drawLine3D [xCam_unit modelToWorld [-100,0,(((boundingBoxReal xCam_unit select 1) select 2) * _x)], xCam_unit modelToWorld [100,0,(((boundingBoxReal xCam_unit select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 				}
 				else
 				{
@@ -150,7 +150,7 @@ if((dialog) && xCam_nMode == 3) then
 							if(count xCam_Axis_Array > 0) then {xCam_unit setPosASL [(xCam_Axis_Array select 0) + (Sin (direction xCam_unit) * xCam_Break_Value),(xCam_Axis_Array select 1) + (Cos (direction xCam_unit) * xCam_Break_Value),xCam_Asl_Value]};
 						};
 					};
-					{drawLine3D [xCam_unit modelToWorld [0,-100,(((boundingBox xCam_unit select 1) select 2) * _x)], xCam_unit modelToWorld [0,100,(((boundingBox xCam_unit select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
+					{drawLine3D [xCam_unit modelToWorld [0,-100,(((boundingBoxReal xCam_unit select 1) select 2) * _x)], xCam_unit modelToWorld [0,100,(((boundingBoxReal xCam_unit select 1) select 2) * _x)], [0,1,0,1]]} foreach [-1,-0.5,0,0.5,1];
 				};
 				xCam_Axis_Value = [0,0];xCam_Mouse_Para set [7,0];xCam_Mouse_Para set [8,0];
 				if(((xCam_Visual_Val select 5) select 1) == 1) then {if(count xCam_Copied_Objects > 0) then {[xCam_unit,((xCam_Visual_Val select 4) select 6),[1,1,1],1] call xCam_fCalcDistLine}};

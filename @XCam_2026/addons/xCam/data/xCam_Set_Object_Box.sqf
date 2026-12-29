@@ -16,9 +16,9 @@ for "_i" from 0 to ((count _objects) - 1) do
 	if(((getPosATL _obj) select 1) < _ymin) then {_ymin = ((getPosATL _obj) select 1)};
 	if(((getPosATL _obj) select 1) > _ymax) then {_ymax = ((getPosATL _obj) select 1)};
 	if(((getPosATL _obj) select 2) > _zmax) then {_zmax = ((getPosATL _obj) select 2)};
-	if(((boundingBox _obj select 1) select 0) > _bbxmax) then {_bbxmax = ((boundingBox _obj select 1) select 0)};
-	if(((boundingBox _obj select 1) select 1) > _bbxmax) then {_bbxmax = ((boundingBox _obj select 1) select 1)};
-	if(((boundingBox _obj select 1) select 2) > _bbzmax) then {_bbzmax = ((boundingBox _obj select 1) select 2)};
+	if(((boundingBoxReal _obj select 1) select 0) > _bbxmax) then {_bbxmax = ((boundingBoxReal _obj select 1) select 0)};
+	if(((boundingBoxReal _obj select 1) select 1) > _bbxmax) then {_bbxmax = ((boundingBoxReal _obj select 1) select 1)};
+	if(((boundingBoxReal _obj select 1) select 2) > _bbzmax) then {_bbzmax = ((boundingBoxReal _obj select 1) select 2)};
 };
 _array = [(_xmin - _bbxmax),(_xmax + _bbxmax),(_ymin - _bbxmax),(_ymax + _bbxmax),(_zmax + (_bbzmax * 2))];
 _array

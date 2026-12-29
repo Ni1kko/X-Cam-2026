@@ -88,7 +88,7 @@ switch (xCam_Load_ID) do
 						_obj setposATL (getPosATL xCam_Logic); 
 						if(!(xCam_Sim)) then {_obj allowDamage false;_obj enableSimulation false};
 						xCam_Temp_Created = _obj;_obj setVectorUp [0,0,1];
-						if(((boundingBox _obj select 1) select 2) > 0) then
+						if(((boundingBoxReal _obj select 1) select 2) > 0) then
 						{
 							xCam_Unit_Selected = _obj;
 						}
@@ -109,7 +109,7 @@ switch (xCam_Load_ID) do
 						if(!(xCam_Sim)) then {_obj allowDamage false;_obj enableSimulation false};
 						xCam_Temp_Created = _obj;
 						_obj setVectorUp [0,0,1];
-						if(((boundingBox _obj select 1) select 2) > 0) then
+						if(((boundingBoxReal _obj select 1) select 2) > 0) then
 						{
 							xCam_Unit_Selected = _obj;
 						}

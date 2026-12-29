@@ -57,7 +57,9 @@ if(count _this > 0) then
 							{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetTooltipColorText _id} foreach ((cXam_Color_Array select _a) select 1);
 						};
 				case 8:	{
-							{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetFont (xCam_Font_Set select (_id select 0))} foreach ((cXam_Color_Array select _a) select 1);
+							private _fIdx = _id select 0;
+							private _fName = if (_fIdx >= 0 && {_fIdx < count xCam_Font_Set}) then { xCam_Font_Set select _fIdx } else { "RobotoCondensed" };
+							{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetFont _fName} foreach ((cXam_Color_Array select _a) select 1);
 							{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetFontHeight (SafeZoneH * (_id select 1))} foreach ((cXam_Color_Array select _a) select 1);
 						};
 				case 9:	{
@@ -85,7 +87,7 @@ if(count _this > 0) then
 	}
 	else
 	{
-		[1,1] spawn xCam_fMessageBox;
+		[] execVM "\xCam\xCam\data\xCam_Load_Color.sqf";
 	};
 }
 else

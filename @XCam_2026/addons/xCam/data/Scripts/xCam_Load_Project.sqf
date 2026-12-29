@@ -86,11 +86,19 @@ if(!(xCam_Prefab_Objects)) then
 								_val = (call compile _entry);
 								{
 									_type = ((_data select (_x select 0)) select 0);
-									_obj = createVehicle [_type, (call compile (_x select 4)), [], 0, "NONE"];
+									_obj = createVehicle [_type, (call compile (_x select 4)), [], 0, "CAN_COLLIDE"];
 									if(!(xCam_Sim)) then {_obj enableSimulation false;_obj allowDamage false};
 									_obj setdir (_x select 1);
 									if((_x select 5) == -100) then {_obj setposATL (call compile (_x select 4))} else {_obj setposASL [((call compile (_x select 4)) select 0),((call compile (_x select 4)) select 1),(_x select 5)]};
 									if((_x select 7) == 0) then {_obj setVectorUp [0,0,1]} else {_obj setVectorUp (surfacenormal (getPosATL _obj))};
+									private _loadPitch = _x select 6;
+									if (_loadPitch isEqualType [] && {count _loadPitch >= 2} && {((_loadPitch select 0) != 0) || {(_loadPitch select 1) != 0}}) then {
+										[_obj, _loadPitch select 0, _loadPitch select 1] call BIS_fnc_setPitchBank;
+									};
+									private _loadScale = _x select 3;
+									if (_loadScale isEqualType 0 && {_loadScale > 0.01} && {_loadScale != 1}) then {
+										_obj setObjectScale ((_loadScale max 0.05) min 25);
+									};
 									call compile format["%1 pushback _obj",xCam_Cur_Obj_Group];
 									if((lbsize 2107) == 0) then {_index = lbAdd [2107, ""];lbSetData [2107, _index, ""]};
 									_index = lbAdd [2107, _type];lbSetData [2107, _index, _type];

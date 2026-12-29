@@ -39,7 +39,7 @@ else
 		for "_i" from 0 to ((count _array) - 1) do
 		{
 			_pos1 = [((call compile (_array select _i)) select 0),((call compile (_array select _i)) select 1),0];
-			if(((xCam_Visual_Val select 1) select 2) > 0) then {drawLine3D [[(_pos1 select 0),(_pos1 select 1),((((xCam_Visual_Val select 1) select 5) select 2) / 2)], (leader _group) modelToWorld [0,0,(((boundingBox (leader _group) select 1) select 2) / 2)], _code]};
+			if(((xCam_Visual_Val select 1) select 2) > 0) then {drawLine3D [[(_pos1 select 0),(_pos1 select 1),((((xCam_Visual_Val select 1) select 5) select 2) / 2)], (leader _group) modelToWorld [0,0,(((boundingBoxReal (leader _group) select 1) select 2) / 2)], _code]};
 			if(((xCam_Visual_Val select 1) select 3) > 0) then {[_pos1,_code,_scale] call xCam_fCalcBoxWay};
 		};
 	};

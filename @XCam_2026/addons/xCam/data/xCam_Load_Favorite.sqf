@@ -124,7 +124,7 @@ if(xCam_nMode == 3) then
 								_unit setVariable ["xCamTempData",format["%1",[[((getPosATL _unit) select 0),((getPosATL _unit) select 1),(xCam_Key_Para select 3)] call KK_fPositionToString,(xCam_Key_Para select 4),((ATLtoASL (getPosATL _unit)) select 2)]],false];
 								xCam_Temp_Created = _unit;
 								_unit setVectorUp [0,0,1];
-								if(((boundingBox _unit select 1) select 2) > 0) then
+								if(((boundingBoxReal _unit select 1) select 2) > 0) then
 								{
 									xCam_Unit_Selected = _unit;
 									if(((xCam_Visual_Val select 5) select 0) == 1) then
@@ -157,7 +157,7 @@ if(xCam_nMode == 3) then
 									if(!(xCam_Sim)) then {_unit allowDamage false;_unit enableSimulation false};
 									_unit setVariable ["xCamModData",_model,false];_unit setVariable ["xCamPicData",_pic,false];
 									xCam_Brush_String = [_type,_pic,_model];xCam_Temp_Created = _unit;
-									if(((boundingBox _unit select 1) select 2) > 0) then
+									if(((boundingBoxReal _unit select 1) select 2) > 0) then
 									{
 										xCam_Mouse_Object = _unit;
 									}
@@ -184,7 +184,7 @@ if(xCam_nMode == 3) then
 									_unit setVariable ["xCamTempData",format["%1",[[((getPosATL _unit) select 0),((getPosATL _unit) select 1),(xCam_Key_Para select 3)] call KK_fPositionToString,(xCam_Key_Para select 4),((ATLtoASL (getPosATL _unit)) select 2)]],false];
 									xCam_Temp_Created = _unit;
 									_unit setVectorUp [0,0,1];
-									if(((boundingBox _unit select 1) select 2) > 0) then
+									if(((boundingBoxReal _unit select 1) select 2) > 0) then
 									{
 										xCam_Unit_Selected = _unit;
 										if(((xCam_Visual_Val select 5) select 0) == 1) then

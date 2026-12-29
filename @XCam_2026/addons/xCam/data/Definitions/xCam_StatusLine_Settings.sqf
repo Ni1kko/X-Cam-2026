@@ -45,7 +45,7 @@ switch (_id) do
 					[1,"Unit position X","PosX",{if(xCam_Brush_Typ == 0) then {[((getPosATL xCam_Unit_Selected) select 0)] call xCam_fConvertPos} else {[(xCam_World_Pos select 0)] call xCam_fConvertPos}}],
 					[0,"Cursor position X","CurX",{[(xCam_World_Pos select 0)] call xCam_fConvertPos}],
 					[0,"Dialog position X","DlgX",{(xCam_Cam_Para select 3)}],
-					[0,"BoundingBox X","BBX",{((boundingBox xCam_Unit_Selected select 1) select 0)}],
+					[0,"BoundingBox X","BBX",{((boundingBoxReal xCam_Unit_Selected select 1) select 0)}],
 					[0,"Velocity unit X","VelX",{((velocity xCam_Unit_Selected) select 0)}],
 					[0,"Count all groups","Grp",{count allGroups}]
 				];
@@ -57,7 +57,7 @@ switch (_id) do
 					[1,"Unit position Y","PosY",{if(xCam_Brush_Typ == 0) then {[((getPosATL xCam_Unit_Selected) select 1)] call xCam_fConvertPos} else {[(xCam_World_Pos select 1)] call xCam_fConvertPos}}],
 					[0,"Cursor position Y","CurY",{[(xCam_World_Pos select 1)] call xCam_fConvertPos}],
 					[0,"Dialog position Y","DlgX",{(xCam_Cam_Para select 4)}],
-					[0,"BoundingBox Y","BBY",{((boundingBox xCam_Unit_Selected select 1) select 1)}],
+					[0,"BoundingBox Y","BBY",{((boundingBoxReal xCam_Unit_Selected select 1) select 1)}],
 					[0,"Velocity unit Y","VelY",{((velocity xCam_Unit_Selected) select 1)}],
 					[0,"Count all units","Uni",{count allUnits}]
 				];
@@ -69,7 +69,7 @@ switch (_id) do
 					[1,"Cursor ASL position","ASL",{((round (getTerrainHeightASL (xCam_Mouse_Pos) * 1000)) / 1000)}],
 					[0,"Unit ASL position","ASL",{((round (((getPosASL xCam_Unit_Selected) select 2) * 1000)) / 1000)}],
 					[0,"Unit ATL position","ATL",{((round (((getPosATL  xCam_Unit_Selected) select 2) * 1000)) / 1000)}],
-					[0,"BoundingBox Z","BBZ",{((boundingBox xCam_Unit_Selected select 1) select 2)}],
+					[0,"BoundingBox Z","BBZ",{((boundingBoxReal xCam_Unit_Selected select 1) select 2)}],
 					[0,"Velocity unit Z","VelZ",{((round (((velocity xCam_Unit_Selected) select 2) * 1000)) / 1000)}],
 					[0,"Camera orientation","CDir",{(getDir xCam_Cam)}],
 					[0,"Count all dead","Dea",{count allDead}]

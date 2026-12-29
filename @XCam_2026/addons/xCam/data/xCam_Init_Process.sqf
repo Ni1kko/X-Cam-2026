@@ -11,6 +11,8 @@ _scr = "";_center = [];_string = "";_sxcam = true;
 
 if(!(isDedicated)) then
 {
+	if (!isNil "xCam_Initialized") exitWith {};
+	xCam_Initialized = true;
 	waitUntil {!isNull player && isPlayer player};
 	
 	if(!(isNil 'xcam_allowed')) then {if(typename xcam_allowed == "ARRAY") then {if(!((name player) in xcam_allowed)) then {_sxcam = false}}};
@@ -130,7 +132,10 @@ if(!(isDedicated)) then
 		xCam_Bad_Objects = ["Logic","#mark","#track","Camera","ButterFly_random","HouseFly","Mosquito","HoneyBee","EmptyDetector","weaponholder","SeaGull","Snake_random_F","Rabbit_F","Sign_Arrow_Large_Green_F","Sign_Sphere100cm_F","Sign_Arrow_Direction_Green_F"];
 		xCam_Icon_Pool = [[],[]];
 
-		xCam_Marker_Id = [format["Pos_%1_Marker",(getPlayerUID player)],format["Cam_%1_Marker",(getPlayerUID player)],format["Cen_%1_Marker",(getPlayerUID player)]];
+		private _rawUid = getPlayerUID player;
+		private _uid = if (_rawUid isEqualTo "" || {_rawUid isEqualTo "_SP_PLAYER_"}) then { "SP" } else { _rawUid };
+		xCam_Player_UID = _uid;
+		xCam_Marker_Id = [format["Pos_%1_Marker",_uid],format["Cam_%1_Marker",_uid],format["Cen_%1_Marker",_uid]];
 
 		xCam_Cam_Position = createmarker [(xCam_Marker_Id select 0), [0,0]];xCam_Cam_Position setMarkerType "o_unknown";xCam_Cam_Position setMarkerColor "ColorBlue";xCam_Cam_Position setmarkersize [0.5,0.5];xCam_Cam_Position setmarkertext format[" %1_Position",name player];
 		xCam_Cam_Marker = createmarker [(xCam_Marker_Id select 1), [0,0]];xCam_Cam_Marker setMarkerType "mil_arrow2";xCam_Cam_Marker setMarkerColor "ColorYellow";xCam_Cam_Marker setmarkertext format["%1_Camera",name player];
@@ -142,10 +147,11 @@ if(!(isDedicated)) then
 			
 		sleep 1;
 		player allowDamage false;
-		call compile format["xCam_Cam_%1 = []",(getPlayerUID player)];
-		publicvariable format["xCam_Cam_%1",(getPlayerUID player)];
+		private _camVarName = format ["xCam_Cam_%1", _uid];
+		missionNamespace setVariable [_camVarName, []];
+		if (isMultiplayer) then { publicVariable _camVarName; };
 		execVM "\xCam\xCam\data\xCam_Check_Player.sqf";
 
-		_genUI = player addAction ["Start X-Cam", "\xCam\xCam\data\xCam_Start_UI.sqf"];
+		_genUI = player addAction ["Start X-Cam 2026", "\xCam\xCam\data\xCam_Start_UI.sqf"];
 	};
 };

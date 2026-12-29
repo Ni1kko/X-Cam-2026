@@ -65,7 +65,7 @@ else
 					if((xCam_Visual_Val select 6) == 5) then
 					{
 						{sliderSetPosition [_x,1]} foreach [97,99,101,108];xCam_BB_Values = [1,1,1,0,0];xCam_rota_Axis = 0;
-						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBox xCam_Unit_Selected select 1) select 0), ((boundingBox xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
+						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBoxReal xCam_Unit_Selected select 1) select 0), ((boundingBoxReal xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
 						if((!(xCam_Unit_Selected == xCam_Logic)) && (!(isNull xCam_Unit_Selected))) then
 						{
 							_dbDel = ["xCam\xCamObjects", format["%1",(typeof xCam_Unit_Selected)]] call iniDB_deletesection;
@@ -110,7 +110,7 @@ else
 							};
 							xCam_BB_Object = xCam_Unit_Selected;
 							{sliderSetPosition [(_x select 0),(_x select 1)]} foreach [[97,(xCam_BB_Values select 0)],[99,(xCam_BB_Values select 1)],[101,(xCam_BB_Values select 2)]];
-							sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBox xCam_Unit_Selected select 1) select 0), ((boundingBox xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
+							sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBoxReal xCam_Unit_Selected select 1) select 0), ((boundingBoxReal xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
 						}
 						else
 						{
@@ -150,13 +150,13 @@ else
 					{
 						ctrlSetText[107, "y-rota"];
 						xCam_BB_Values set[4, 0];xCam_rota_Axis = 0;
-						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBox xCam_Unit_Selected select 1) select 1), ((boundingBox xCam_Unit_Selected select 1) select 1)];sliderSetPosition [108,(xCam_BB_Values select 4)];
+						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBoxReal xCam_Unit_Selected select 1) select 1), ((boundingBoxReal xCam_Unit_Selected select 1) select 1)];sliderSetPosition [108,(xCam_BB_Values select 4)];
 					}
 					else
 					{
 						ctrlSetText[107, "x-rota"];
 						xCam_BB_Values set[4, 0];xCam_rota_Axis = 0;
-						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBox xCam_Unit_Selected select 1) select 0), ((boundingBox xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
+						sliderSetspeed [108, 0.002, 0.002];sliderSetRange [108, -((boundingBoxReal xCam_Unit_Selected select 1) select 0), ((boundingBoxReal xCam_Unit_Selected select 1) select 0)];sliderSetPosition [108,(xCam_BB_Values select 4)];
 					};
 				};
 		default	{};

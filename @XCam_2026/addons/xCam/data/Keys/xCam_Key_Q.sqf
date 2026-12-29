@@ -58,61 +58,61 @@ if((!(xCam_Unit_Selected == xCam_Logic)) || (count xCam_Selected_Objects > 0)) t
 				case 0:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),xCam_Asl_Value];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),xCam_Asl_Value];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
 							};
 						};
 				case 1:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),xCam_Asl_Value];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),xCam_Asl_Value];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
 							};
 						};
 				case 2:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),xCam_Asl_Value];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),xCam_Asl_Value];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBox xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 0),((xCam_Unit_Selected modelToWorld [0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 1) * 2) * (xCam_BB_Values select 1)),0]) select 1),0 + (xCam_Key_Para select 3)];
 							};
 						};
 				case 3:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),xCam_Asl_Value];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),xCam_Asl_Value];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBox xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 0),((xCam_Unit_Selected modelToWorld [-((((boundingBoxReal xCam_Unit_Selected select 1) select 0) * 2) * (xCam_BB_Values select 0)),0,0]) select 1),0 + (xCam_Key_Para select 3)];
 							};
 						};
 				case 4:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),xCam_Asl_Value - ((((boundingBox xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),xCam_Asl_Value - ((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),((xCam_Unit_Selected modelToWorld [0,0,-((((boundingBox xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))]) select 2)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),((xCam_Unit_Selected modelToWorld [0,0,-((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))]) select 2)];
 							};
 						};
 				case 5:	{
 							if(xCam_Asl_Mode > 0) then
 							{
-								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),xCam_Asl_Value + ((((boundingBox xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))];
+								_temp setPosASL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),xCam_Asl_Value + ((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 2) * ((xCam_BB_Values select 2) * 1))];
 							}
 							else
 							{
-								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),((xCam_Unit_Selected modelToWorld [0,0,((((boundingBox xCam_Unit_Selected select 1) select 2) * 1) * ((xCam_BB_Values select 2) * 1))]) select 2)];
+								_temp setPosATL [((xCam_Unit_Selected modelToWorld [0,0,0]) select 0),((xCam_Unit_Selected modelToWorld [0,0,0]) select 1),((xCam_Unit_Selected modelToWorld [0,0,((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 1) * ((xCam_BB_Values select 2) * 1))]) select 2)];
 							};
 						};
 				Default {};

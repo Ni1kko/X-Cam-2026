@@ -30,7 +30,7 @@ if((count xCam_Selected_Objects > 0) && (((xCam_Key_Para select 0) == 1) || ((xC
 	{
 		if((xCam_Key_Para select 1) == 1) then
 		{
-			if(!(isNull xCam_Ref_Obj)) then {_ref = (((((boundingBox xCam_Ref_Obj select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2))} else {_ref = (((((boundingBox (xCam_Selected_Objects select 0) select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2))};
+			if(!(isNull xCam_Ref_Obj)) then {_ref = (((((boundingBoxReal xCam_Ref_Obj select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2))} else {_ref = (((((boundingBoxReal (xCam_Selected_Objects select 0) select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2))};
 			if((!(isNull xCam_Ref_Obj)) || (count xCam_Selected_Objects == 1)) then
 			{
 				if(_wY < 0) then
@@ -124,7 +124,7 @@ else
 				{
 					if(!(isNull xCam_Unit_Selected)) then
 					{
-						_ref = (((((boundingBox xCam_Unit_Selected select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
+						_ref = (((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
 						if(xCam_Asl_Mode > 0) then {xCam_Asl_Value = xCam_Asl_Value - _ref} else {xCam_Key_Para set[3,((xCam_Key_Para select 3) - _ref)]};
 						if(!(isNull xCam_Mouse_Object)) then {xCam_Mouse_Object setposATL [((getPosATL xCam_Mouse_Object) select 0),((getPosATL xCam_Mouse_Object) select 1),((getPosATL xCam_Mouse_Object) select 2) - _ref]};
 					}
@@ -132,7 +132,7 @@ else
 					{
 						if(!(isNull xCam_Mouse_Object)) then
 						{
-							_ref = (((((boundingBox xCam_Mouse_Object select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
+							_ref = (((((boundingBoxReal xCam_Mouse_Object select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
 							if(xCam_Asl_Mode > 0) then {xCam_Asl_Value = xCam_Asl_Value - _ref} else {xCam_Key_Para set[3,((xCam_Key_Para select 3) - _ref)]};
 							xCam_Mouse_Object setposATL [((getPosATL xCam_Mouse_Object) select 0),((getPosATL xCam_Mouse_Object) select 1),((getPosATL xCam_Mouse_Object) select 2) - _ref];
 						};
@@ -184,7 +184,7 @@ else
 				{
 					if(!(isNull xCam_Unit_Selected)) then
 					{
-						_ref = (((((boundingBox xCam_Unit_Selected select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
+						_ref = (((((boundingBoxReal xCam_Unit_Selected select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
 						if(xCam_Asl_Mode > 0) then {xCam_Asl_Value = xCam_Asl_Value + _ref} else {xCam_Key_Para set[3,((xCam_Key_Para select 3) + _ref)]};
 						if(!(isNull xCam_Mouse_Object)) then {xCam_Mouse_Object setposATL [((getPosATL xCam_Mouse_Object) select 0),((getPosATL xCam_Mouse_Object) select 1),((getPosATL xCam_Mouse_Object) select 2) + _ref]};
 					}
@@ -192,7 +192,7 @@ else
 					{
 						if(!(isNull xCam_Mouse_Object)) then
 						{
-							_ref = (((((boundingBox xCam_Mouse_Object select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
+							_ref = (((((boundingBoxReal xCam_Mouse_Object select 1) select 2) * 2) * (xCam_BB_Values select 2)) * (xCam_Edit_Values select 2));
 							if(xCam_Asl_Mode > 0) then {xCam_Asl_Value = xCam_Asl_Value + _ref} else {xCam_Key_Para set[3,((xCam_Key_Para select 3) + _ref)]};
 							if(!(isNull xCam_Mouse_Object)) then {xCam_Mouse_Object setposATL [((getPosATL xCam_Mouse_Object) select 0),((getPosATL xCam_Mouse_Object) select 1),((getPosATL xCam_Mouse_Object) select 2) + _ref]};
 						};

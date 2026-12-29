@@ -15,15 +15,15 @@ if(!(xCam_Loading)) then
 	switch (lbText[5031, lbCurSel 5031]) do
 	{
 		case "X-Axis scattering":	{
-										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBox xCam_Ref_Obj select 1) select 0)} else {_dist = (call compile (ctrlText 5033))};
+										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBoxReal xCam_Ref_Obj select 1) select 0)} else {_dist = (call compile (ctrlText 5033))};
 										if(_wY < 0) then {_code = {(_x modelToWorldVisual [0 - (_dist * _foreachIndex),0,0])}} else {_code = {(_x modelToWorldVisual [0 + (_dist * _foreachIndex),0,0])}};
 									};
 		case "Y-Axis scattering":	{
-										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBox xCam_Ref_Obj select 1) select 1)} else {_dist = (call compile (ctrlText 5033))};
+										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBoxReal xCam_Ref_Obj select 1) select 1)} else {_dist = (call compile (ctrlText 5033))};
 										if(_wY < 0) then {_code = {(_x modelToWorldVisual [0,0 - (_dist * _foreachIndex),0])}} else {_code = {(_x modelToWorldVisual [0,0 + (_dist * _foreachIndex),0])}};
 									};
 		case "Z-Axis scattering":	{
-										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBox xCam_Ref_Obj select 1) select 2)} else {_dist = (call compile (ctrlText 5033))};
+										if((ctrlText 5033) == "BoundingBoxSize") then {_dist = ((boundingBoxReal xCam_Ref_Obj select 1) select 2)} else {_dist = (call compile (ctrlText 5033))};
 										if(_wY < 0) then {_code = {(0 - (_dist * _foreachIndex))}} else {_code = {(0 + (_dist * _foreachIndex))}};
 									};
 		Default {};

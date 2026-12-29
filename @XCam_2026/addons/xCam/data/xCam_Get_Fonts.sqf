@@ -1,19 +1,27 @@
-//////////////////////////////////
-//    X-Cam (Arma 3) Version 1.05
-//    Script by Silola
-//    silola@freenet.de
-//////////////////////////////////
-
 disableSerialization;
 
-private ["_configData","_configEntry","_i","_string"];
+xCam_Font_Set = [];
+private _configData = configFile >> "CfgFontFamilies";
 
-_i = 1;_configEntry = "";_string = "";_num = 0;
-_configData = configFile >> "cfgfontfamilies";
+for "_i" from 0 to ((count _configData) - 1) do {
+    private _entry = _configData select _i;
+    if (isClass _entry) then {
+        private _fname = configName _entry;
+        if !(_fname in xCam_Font_Set) then {
+            xCam_Font_Set pushBack _fname;
+        };
+    };
+};
 
-for "_i" from 1 to ((count _configData) - 1) do
-{
-	_configEntry = str(_configData select _i);
-	_string = [_configEntry] call xCam_fCutString;
-	xCam_Font_Set set [(count xCam_Font_Set),_string];
+private _prefIdx = xCam_Font_Set find "RobotoCondensed";
+if (_prefIdx < 0) then { _prefIdx = xCam_Font_Set find "PuristaMedium"; };
+if (_prefIdx >= 0 && {!isNil "cXam_Color_Array"}) then {
+    {
+        if (_x < count cXam_Color_Array) then {
+            private _pair = (cXam_Color_Array select _x) select 0;
+            if (_pair isEqualType [] && {count _pair == 2}) then {
+                _pair set [0, _prefIdx];
+            };
+        };
+    } forEach [24, 25, 26, 27, 28, 29];
 };

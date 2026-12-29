@@ -221,21 +221,20 @@ else
 	}
 	else
 	{
+		private _disp = uiNamespace getVariable ["xCam_Ctrls", displayNull];
 		for "_i" from 0 to 7100 do
 		{
-			if(!(format["%1",((uiNamespace getVariable "xCam_Ctrls") displayCtrl _i)] == "no control")) then
+			if (!isNull (_disp displayCtrl _i) && {_i != 1000}) then
 			{
-				if(!(_i == 1000)) then 
-				{
-					xCam_All_UI_Elements pushback _i;
-				};
+				xCam_All_UI_Elements pushBack _i;
 			};
 		};
 		_entry = ["xCam\xCamSettings", "UI_Controls", "uic", xCam_All_UI_Elements] call iniDB_write;
 	};
 	while {(_m < 36)} do
 	{
-		call compile format["_DelMast%1 = 'Sign_Arrow_Direction_Green_F' createVehiclelocal (position player);xCam_Brush_Arrows pushback _DelMast%1",_m];
+		private _arrow = "Sign_Arrow_Direction_Green_F" createVehicleLocal (position player);
+		xCam_Brush_Arrows pushBack _arrow;
 		_dir = _dir + 10;_m = _m + 1;
 	};
 	{_x hideObject true} foreach xCam_Brush_Arrows;
@@ -246,7 +245,9 @@ sleep 0.1;
 ctrlSetText[2003, "No Data"];
 execVM "\xCam\xCam\data\xCam_Load_ToolTip.sqf";
 
-BIS_DeathBlur ppEffectAdjust [0.0];
-BIS_DeathBlur ppEffectCommit 0.0;
+if (!isNil "BIS_DeathBlur") then {
+	BIS_DeathBlur ppEffectAdjust [0.0];
+	BIS_DeathBlur ppEffectCommit 0.0;
+};
 
 ((uiNamespace getVariable "xCam_Ctrls") displayCtrl 2000) ctrlSetActiveColor [1, 0, 0, 1];

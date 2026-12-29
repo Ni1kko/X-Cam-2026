@@ -41,7 +41,7 @@ while{_action1} do
 				
 				{
 					_type = ((_data select (_x select 0)) select 0);
-					_obj = createVehicle [_type, (call compile (_x select 2)), [], 0, "NONE"];
+					_obj = createVehicle [_type, (call compile (_x select 2)), [], 0, "CAN_COLLIDE"];
 					if(!(xCam_Sim)) then {_obj enableSimulation false;_obj allowDamage false};
 					_obj setdir (_x select 1);
 					_obj setposATL (call compile (_x select 2));

@@ -134,15 +134,15 @@ switch (_mode) do
 	case 6:	{
 				xCam_Filter_Objects = xCam_Selected_Objects;
 				{
-					if(!(format["%1",(round(((boundingBox _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))] in _array)) then
+					if(!(format["%1",(round(((boundingBoxReal _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))] in _array)) then
 					{
-						_array pushback format["%1",(round(((boundingBox _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))];
+						_array pushback format["%1",(round(((boundingBoxReal _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))];
 						call compile format["xCam_Filter_%1 = [_x]",(count _array)];
 						if(!(format["xCam_Filter_%1",(count _array)] in xCam_Filter_Arrays)) then {xCam_Filter_Arrays pushback format["xCam_Filter_%1",(count _array)]};
 					}
 					else
 					{
-						_r = _array find format["%1",(round(((boundingBox _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))];
+						_r = _array find format["%1",(round(((boundingBoxReal _x select 1) select 2) * ((xCam_Filter_Resolution) select 1)) / ((xCam_Filter_Resolution) select 1))];
 						if(_r >= 0) then {call compile format["xCam_Filter_%1 pushback _x",(_r + 1)]};
 					};
 					
