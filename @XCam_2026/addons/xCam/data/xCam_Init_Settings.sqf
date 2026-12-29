@@ -17,13 +17,7 @@ _array =	[
 				[
 					"Colorsets","idx",
 					[
-						"First_Default","Grey_Normal","Grey_Bright","Grey_Dark","Modern",
-						"Brown","Black","Yellow","Blue_Grey","Dark_Red","Orange_Grey",
-						"Brown_Yellow","Young_Woman","Marine_Blue","Marine_Green",
-						"Mediteran","Brown_Light","Blue","Second_Default",
-						"Third_Default","Earth1","Earth2","Experiment",
-						"Alternative","Silola","Alt_F4",
-						"Orange_Grey_2","Experiment_2","Dark_Blue"
+						"First_Default"
 					]
 				],
 				["Defaultcolor","idx",["First_Default"]]
@@ -40,3 +34,4 @@ for "_i" from 0 to ((count _array) - 1) do
 };
 
 xCam_DataBase set[1, true];
+[] call xCam_fnc_dbFlushNow;

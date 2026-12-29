@@ -17,9 +17,9 @@ if(!(isDedicated)) then
 
 	if(_sxcam) then
 	{
-		call compile preProcessFile "\inidbi\init.sqf";
-		call compile preprocessFile "\xCam\xCam\data\xCam_Process_Files.sqf";
-		call compile preprocessFile "\xCam\xCam\data\User\_User_Processing.sqf";
+		call compile preprocessFileLineNumbers "\xCam\xCam\data\xCam_Storage.sqf";
+		call compile preprocessFileLineNumbers "\xCam\xCam\data\xCam_Process_Files.sqf";
+		call compile preprocessFileLineNumbers "\xCam\xCam\data\User\_User_Processing.sqf";
 
 		_string = str(configfile >> "cfgworlds" >> worldname);
 		xCam_World = [_string] call xCam_fCutString;xCam_Sim = false;xCam_Slo = false;

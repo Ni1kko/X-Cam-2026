@@ -91,6 +91,7 @@ if(_isDB) then
 		_pos = format["%1",[0,[(xCam_curPos select 0),(xCam_curPos select 1),0],[(xCam_Cam_Para select 0),(xCam_Cam_Para select 1),(xCam_Cam_Para select 2),(xCam_Cam_Para select 3),(xCam_Cam_Para select 4),(xCam_Cam_Para select 5),(xCam_Cam_Para select 6),(xCam_Cam_Para select 7)]]];
 		_entry = [format["xCam\Library_Pro\%1_%2",xCam_World,_string], format["Group_%1",_c], "lastpos", _pos] call iniDB_write;
 		_entry = [format["xCam\Library_Pro\%1_%2",xCam_World,_string], format["Group_%1",_c], "count", count (call compile xCam_Cur_Obj_Group)] call iniDB_write;
+		[] call xCam_fnc_dbFlushNow;
 
 		ctrlshow [2750, false];ctrlenable [2750, false];
 		sleep 0.3;
