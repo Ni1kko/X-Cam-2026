@@ -1,0 +1,138 @@
+//////////////////////////////////
+//    X-Cam (Arma 3) Version 1.05
+//    Script by Silola
+//    silola@freenet.de
+//////////////////////////////////
+
+disableSerialization;
+private ["_id","_break","_data","_save"];
+
+_id = _this select 0;_break = _this select 1;_data = "";_save = true;
+if(count _this > 2) then {_data = _this select 2};
+
+{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetFade 0;((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlCommit 0} foreach [1703];
+xCam_Message_time = (time + (_break * 1.5));
+
+switch (_id) do
+{
+	case 0:		{ctrlSetText[1703, "Project not found."]};
+	case 1:		{ctrlSetText[1703, "ERROR iniDB: Section not found."]};
+	case 2:		{ctrlSetText[1703, "Colorset not found."]};
+	case 3:		{ctrlSetText[1703, "No DAC data found."]};
+	case 4:		{ctrlSetText[1703, "This name is already in use. Please use a different name."]};
+	case 5:		{ctrlSetText[1703, "Invalid name. Please enter a name without any spaces and special characters."]};
+	case 6:		{ctrlSetText[1703, "The default color set can not be changed."]};
+	case 7:		{ctrlSetText[1703, format["database '%1' not found.",_data]]};
+	case 8:		{ctrlSetText[1703, "This object enableSimulation true."]};
+	case 9:		{ctrlSetText[1703, "This object enableSimulation false."]};
+	case 10:	{ctrlSetText[1703, "All objects enableSimulation true."]};
+	case 11:	{ctrlSetText[1703, "All objects enableSimulation false."]};
+	case 12:	{ctrlSetText[1703, "No object selected."]};
+	case 13:	{_save = false;ctrlSetText[1703, format["Detection distance = %1",(xCam_Edit_Values select 9)]]};
+	case 14:	{_save = false;ctrlSetText[1703, format["Brush range = %1 m   |    Brush height = %2 m",(xCam_Brush_Data select 0),(xCam_Brush_Data select 1)]]};
+	case 15:	{_save = false;ctrlSetText[1703, format["Copy direction = %1.",_data]]};
+	case 16:	{ctrlSetText[1703, format["Favorite file '%1' not found.",_data]]};
+	case 17:	{ctrlSetText[1703, format["Data file '%1' not found.",_data]]};
+	case 18:	{ctrlSetText[1703, "Please first load a Favorite list."]};
+	case 19:	{ctrlSetText[1703, "It's not possible to add this object to the favorite."]};
+	case 20:	{ctrlSetText[1703, "Object type allready saved within the favorite."]};
+	case 21:	{ctrlSetText[1703, "No favorite selected."]};
+	case 22:	{ctrlSetText[1703, "Favorite list not visible."]};
+	case 23:	{ctrlSetText[1703, format["Project '%1' contains %2 objects.",(lbText[1511, lbCurSel 1511]),_data]]};
+	case 24:	{ctrlSetText[1703, "No object selection found."]};
+	case 25:	{ctrlSetText[1703, format["%1 objects selected.",_data]]};
+	case 26:	{ctrlSetText[1703, format["Replace mode %1.",if(_data == 0) then {"enabled"} else {"disabled"}]]};
+	case 27:	{ctrlSetText[1703, format["Object count = %1.",_data]]};
+	case 28:	{ctrlSetText[1703, "No object type selected."]};
+	case 29:	{ctrlSetText[1703, "Please first save the current prefab."]};
+	case 30:	{ctrlSetText[1703, "Please first de-select all objects [Spacebar]."]};
+	case 31:	{ctrlSetText[1703, "No prefab selected."]};
+	case 32:	{ctrlSetText[1703, "Prefab saved."]};
+	case 33:	{ctrlSetText[1703, "Not possible. Different projects selected."]};
+	case 34:	{ctrlSetText[1703, "New object group saved."]};
+	case 35:	{ctrlSetText[1703, "Prefab contains 0 objects."]};
+	case 36:	{ctrlSetText[1703, format["Favorite '%1' contains %2 objects.",(_data select 0),(_data select 1)]]};
+	case 37:	{ctrlSetText[1703, format["Prefab '%1' contains %2 objects.",(_data select 0),(_data select 1)]]};
+	case 38:	{ctrlSetText[1703, format["Object group '%1' contains %2 objects.",(_data select 0),(_data select 1)]]};
+	case 39:	{ctrlSetText[1703, format["File '%1' not found.",_data]]};
+	case 40:	{ctrlSetText[1703, "Please first switch to 'Positions'."]};
+	case 41:	{ctrlSetText[1703, "No position selected."]};
+	case 42:	{ctrlSetText[1703, "Position change saved."]};
+	case 43:	{ctrlSetText[1703, "All positions successfuly deleted."]};
+	case 44:	{ctrlSetText[1703, "Function is not yet available."]};
+	case 45:	{ctrlSetText[1703, "No valid object selected."]};
+	case 46:	{ctrlSetText[1703, "No boundingbox values found."]};
+	case 47:	{ctrlSetText[1703, "Boundingbox values saved."]};
+	case 48:	{ctrlSetText[1703, format["User defined copy distance found %1.",_data]]};
+	case 49:	{ctrlSetText[1703, "No valid object selection found."]};
+	case 50:	{ctrlSetText[1703, "Not possible with this type of selection."]};
+	case 51:	{ctrlSetText[1703, format["Random groups = %1",xCam_Random_Groups]]};
+	case 52:	{ctrlSetText[1703, "Not possible with this filter type."]};
+	case 53:	{ctrlSetText[1703, "New window default layout saved."]};
+	case 54:	{ctrlSetText[1703, "No valid selection found."]};
+	case 55:	{ctrlSetText[1703, "Object not found in current project."]};
+	case 56:	{ctrlSetText[1703, "Object not part of the current project."]};
+	case 57:	{_save = false;ctrlSetText[1703, format["Brush range = %1 m   |    Min object distance = %2 m",(xCam_Brush_Data select 0),(xCam_Brush_Data select 2)]]};
+	case 58:	{ctrlSetText[1703, "Multi brush allready activated."]};
+	case 59:	{ctrlSetText[1703, "No temporary object selected."]};
+	case 60:	{ctrlSetText[1703, "All objects from prefab are now global."]};
+	case 61:	{ctrlSetText[1703, "New favorite from selection saved."]};
+	case 62:	{ctrlSetText[1703, "Object collection from favorite created."]};
+	case 63:	{ctrlSetText[1703, "Script file created."]};
+	case 64:	{ctrlSetText[1703, "Object is now part of the selection."]};
+	case 65:	{ctrlSetText[1703, "Object was deleted from the selection."]};
+	case 66:	{ctrlSetText[1703, "Not possible with reference object."]};
+	case 67:	{ctrlSetText[1703, "No object or no selection found."]};
+	case 68:	{ctrlSetText[1703, format["%1 objects found and saved.",_data]]};
+	case 69:	{ctrlSetText[1703, "All objects of the selection now have a random scaling value."]};
+	case 70:	{ctrlSetText[1703, format["%1 new object groups created.",_data]]};
+	case 71:	{ctrlSetText[1703, "ASL mode is now [ON]."]};
+	case 72:	{ctrlSetText[1703, "ASL mode is now [OFF]."]};
+	case 73:	{ctrlSetText[1703, format["%1 objects copied.",_data]]};
+	case 74:	{ctrlSetText[1703, "All objects of the selection now have a random pitchbank value."]};
+	case 75:	{ctrlSetText[1703, "Object data exported."]};
+	case 76:	{ctrlSetText[1703, "Not possible with temporary object."]};
+	case 77:	{ctrlSetText[1703, "Simulation is now ON."]};
+	case 78:	{ctrlSetText[1703, "Simulation is now OFF."]};
+	case 79:	{ctrlSetText[1703, "No object class selected."]};
+	case 80:	{ctrlSetText[1703, "Not possible. This object class is not part of the XCam library."]};
+	case 81:	{ctrlSetText[1703, "Please de-select object first (Press spacebar)."]};
+	case 82:	{ctrlSetText[1703, "ASL mode is now allways [ON]."]};
+	case 83:	{ctrlSetText[1703, "TerrainBuilder file created."]};
+	case 84:	{ctrlSetText[1703, "Slope behaviour is now ON."]};
+	case 85:	{ctrlSetText[1703, "Slope behaviour is now OFF."]};
+	case 86:	{ctrlSetText[1703, "DAC not found"]};
+	case 87:	{ctrlSetText[1703, "New global save path saved"]};
+	case 88:	{ctrlSetText[1703, "Not available in this version"]};
+	case 89:	{ctrlSetText[1703, format["%1 '%2' not found.",(_data select 0),(_data select 1)]]};
+	case 90:	{ctrlSetText[1703, format["Please enter the pure %1 name, not the whole file name",_data]]};
+	case 91:	{ctrlSetText[1703, format["%1 '%2' successfully imported. Please restart the X-Cam.",(_data select 0),(_data select 1)]]};
+	case 92:	{ctrlSetText[1703, format["Colorset '%1' successfully exported.",_data]]};
+	case 93:	{ctrlSetText[1703, format["Object distance = %1",(xCam_Multi_List_V select 2)]]};
+	case 94:	{ctrlSetText[1703, format["Working height set to %1 m",(xCam_Working_Height select 0)]]};
+	case 95:	{ctrlSetText[1703, "Not possible at this working layer"]};
+	case 96:	{ctrlSetText[1703, "It's not possible to delete entries from the default favorite."]};
+	case 97:	{ctrlSetText[1703, "Double-left-click this list entry to enter a random range."]};
+	case 98:	{ctrlSetText[1703, format["Filter resolution = %1",(xCam_Filter_Resolution select 0)]]};
+	case 99:	{ctrlSetText[1703, "You can only change the data from a saved object."]};
+	case 100:	{ctrlSetText[1703, "This object data can not be changed."]};
+	case 101:	{ctrlSetText[1703, "Not possible with an object selection."]};
+	case 102:	{ctrlSetText[1703, "Object data changed and saved."]};
+	case 103:	{ctrlSetText[1703, "Object data page now unlocked."]};
+	case 104:	{ctrlSetText[1703, "Object data page now locked again."]};
+	case 105:	{ctrlSetText[1703, "Wrong input text. Please try it again."]};
+	case 106:	{ctrlSetText[1703, format["%1 different object types found.",_data]]};
+	case 107:	{ctrlSetText[1703, "Mission file created."]};
+	case 108:	{ctrlSetText[1703, "No object group found (at least 2 objects)."]};
+	case 109:	{ctrlSetText[1703, "Can not add empty string."]};
+	case 110:	{ctrlSetText[1703, format["Init: %1",_data]]};
+	case 111:	{ctrlSetText[1703, "Please first select any valid list entry."]};
+	case 112:	{ctrlSetText[1703, "It's not possible to delete this list entry."]};
+	case 113:	{ctrlSetText[1703, "No respective object type selected."]};
+	case 114:	{ctrlSetText[1703, "No object type marked within the favorite list."]};
+	Default {};
+};
+
+if(_save) then {xCam_System_Messages pushback [time,(ctrlText 1703)]};
+sleep (_break * 2);
+if(xCam_Message_time < time) then {{((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlSetFade 1;((uiNamespace getVariable "xCam_Ctrls") displayCtrl _x) ctrlCommit 0.5} foreach [1703]};
