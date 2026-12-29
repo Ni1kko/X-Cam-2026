@@ -1,0 +1,11 @@
+name = "X-Cam 2026 (Arma 3 2.22)";
+picture = "\xCam\xCam\xcamlogo.paa";
+logo = "\xCam\xCam\xcamlogo.paa";
+logoOver = "\xCam\xCam\xcamlogo.paa";
+logoSmall = "\xCam\xCam\xcamlogo.paa";
+tooltip = "X-Cam 2026 - 3D Object Placement Tool";
+tooltipOwned = "X-Cam 2026 - Arma 3 2.22 Overhaul";
+overview = "Modernized 2026 Arma 3 2.22 overhaul of Silola's X-Cam 3D object placement tool with zero external DLL dependencies, native HashMap/profileNamespace storage, Eden v54 and SQF 2.22 exporters, and live 3D scaling.";
+author = "Silola (2026 Arma 3 2.22 Overhaul)";
+hideName = 0;
+hidePicture = 0;

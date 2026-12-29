@@ -72,7 +72,7 @@ class SIL_Slider
 	coloractive[]={1,0,0,0.5};
 	colorText[]={0,0,0,1};
 	colorBackground[]={0,0,0,0};
-	font="PuristaLight";
+	font="RobotoCondensed";
 	sizeEx=0.02;
 };
 class SIL_vSlider
@@ -84,7 +84,7 @@ class SIL_vSlider
 	coloractive[]={1,0,0,0.5};
 	colorText[]={0,0,0,1};
 	colorBackground[]={0,0,0,0};
-	font="PuristaLight";
+	font="RobotoCondensed";
 	sizeEx=0.02;
 };
 class SIL_RscActiveText
@@ -99,7 +99,7 @@ class SIL_RscActiveText
 	soundClick[]={};
 	soundEnter[]={};
 	soundEscape[]={};
-	soundPush[]={0.2,1};
+	soundPush[]={"",0.2,1};
 	default=0;
 };
 class SIL_StructuredText
@@ -1858,7 +1858,7 @@ class xCam_Dlg
 		y="(0 * SafeZoneH + SafeZoneY)";
 		w="(1.2 * SafeZoneW)";
 		h="(1 * SafeZoneH)";
-		text="X-CAM [Version 1.05]";
+		text="X-CAM 2026 [Arma 3 2.22]";
 		colorText[]={1,1,1,1};
 		colorBackground[]={0.30000001,0.30000001,0.30000001,1};
 	};
@@ -3392,7 +3392,7 @@ class xCam_Dlg
 	{
 		idc=43;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3408,7 +3408,7 @@ class xCam_Dlg
 	{
 		idc=44;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3424,7 +3424,7 @@ class xCam_Dlg
 	{
 		idc=45;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3440,7 +3440,7 @@ class xCam_Dlg
 	{
 		idc=46;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3456,7 +3456,7 @@ class xCam_Dlg
 	{
 		idc=47;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3498,7 +3498,7 @@ class xCam_Dlg
 	{
 		idc=49;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3514,7 +3514,7 @@ class xCam_Dlg
 	{
 		idc=50;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3530,7 +3530,7 @@ class xCam_Dlg
 	{
 		idc=51;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3546,7 +3546,7 @@ class xCam_Dlg
 	{
 		idc=52;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3589,7 +3589,7 @@ class xCam_Dlg
 	{
 		idc=54;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3605,7 +3605,7 @@ class xCam_Dlg
 	{
 		idc=55;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3621,7 +3621,7 @@ class xCam_Dlg
 	{
 		idc=56;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3637,7 +3637,7 @@ class xCam_Dlg
 	{
 		idc=57;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3680,7 +3680,7 @@ class xCam_Dlg
 	{
 		idc=59;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3696,7 +3696,7 @@ class xCam_Dlg
 	{
 		idc=60;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3712,7 +3712,7 @@ class xCam_Dlg
 	{
 		idc=61;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3728,7 +3728,7 @@ class xCam_Dlg
 	{
 		idc=62;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3771,7 +3771,7 @@ class xCam_Dlg
 	{
 		idc=64;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3787,7 +3787,7 @@ class xCam_Dlg
 	{
 		idc=65;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3803,7 +3803,7 @@ class xCam_Dlg
 	{
 		idc=66;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3819,7 +3819,7 @@ class xCam_Dlg
 	{
 		idc=67;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3862,7 +3862,7 @@ class xCam_Dlg
 	{
 		idc=89;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3879,7 +3879,7 @@ class xCam_Dlg
 	{
 		idc=90;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -3896,7 +3896,7 @@ class xCam_Dlg
 	{
 		idc=91;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.015";
 		text="";
 		colorText[]={1,1,1,1};
@@ -4104,7 +4104,7 @@ class xCam_Dlg
 	{
 		idc=72;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="1";
 		x="(0.698 * SafeZoneW + SafeZoneX)";
@@ -4117,7 +4117,7 @@ class xCam_Dlg
 	{
 		idc=73;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="2";
 		x="(0.705 * SafeZoneW + SafeZoneX)";
@@ -4130,7 +4130,7 @@ class xCam_Dlg
 	{
 		idc=74;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="3";
 		x="(0.712 * SafeZoneW + SafeZoneX)";
@@ -4143,7 +4143,7 @@ class xCam_Dlg
 	{
 		idc=75;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="4";
 		x="(0.719 * SafeZoneW + SafeZoneX)";
@@ -4156,7 +4156,7 @@ class xCam_Dlg
 	{
 		idc=84;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="5";
 		x="(0.726 * SafeZoneW + SafeZoneX)";
@@ -4169,7 +4169,7 @@ class xCam_Dlg
 	{
 		idc=85;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="6";
 		x="(0.733 * SafeZoneW + SafeZoneX)";
@@ -4453,7 +4453,7 @@ class xCam_Dlg
 	{
 		idc=101;
 		text="";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		x="(0.852 * SafeZoneW + SafeZoneX)";
 		y="(0.102 * SafeZoneH + SafeZoneY)";
 		w="(0.076 * SafeZoneW)";
@@ -4471,7 +4471,7 @@ class xCam_Dlg
 	{
 		idc=102;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="";
 		colorText[]={1,1,1,1};
@@ -4485,7 +4485,7 @@ class xCam_Dlg
 	{
 		idc=103;
 		style=2;
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.016";
 		text="[0,0,0,1]";
 		colorText[]={0,0,0,1};
@@ -4539,7 +4539,7 @@ class xCam_Dlg
 	{
 		idc=108;
 		text="";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		x="(0.852 * SafeZoneW + SafeZoneX)";
 		y="(0.132 * SafeZoneH + SafeZoneY)";
 		w="(0.076 * SafeZoneW)";
@@ -5529,7 +5529,7 @@ class xCam_Dlg
 		y="(0.055 * SafeZoneH + SafeZoneY)";
 		w="(0.046 * SafeZoneW)";
 		h="(0.02 * SafeZoneH)";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.0215";
 		style=2;
 		text="UNI";
@@ -5544,7 +5544,7 @@ class xCam_Dlg
 		y="(0.055 * SafeZoneH + SafeZoneY)";
 		w="(0.046 * SafeZoneW)";
 		h="(0.02 * SafeZoneH)";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.0215";
 		style=2;
 		text="VEH";
@@ -5559,7 +5559,7 @@ class xCam_Dlg
 		y="(0.055 * SafeZoneH + SafeZoneY)";
 		w="(0.046 * SafeZoneW)";
 		h="(0.02 * SafeZoneH)";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.0215";
 		style=2;
 		text="OBJ";
@@ -5617,7 +5617,7 @@ class xCam_Dlg
 		y="(0.055 * SafeZoneH + SafeZoneY)";
 		w="(0.0375 * SafeZoneW)";
 		h="(0.02 * SafeZoneH)";
-		font="PuristaLight";
+		font="RobotoCondensed";
 		sizeEx="SafeZoneH * 0.0215";
 		style=2;
 		text="SET";
@@ -9811,20 +9811,31 @@ class CfgPatches
 {
 	class xCam_Source
 	{
-		units[]={};
+		units[]={"xCam_Source_Intern"};
 		weapons[]={};
-		requiredAddons[]={};
-		requiredVersion=0.1;
+		requiredAddons[]={"A3_Data_F","A3_UI_F"};
+		requiredVersion=2.22;
 		name="xCam.pbo";
 		mail="silola@freenet.de";
-		versionStr="1.0";
-		versionAr[]={1,0};
-		author[]=
-		{
-			"Silola"
-		};
+		versionStr="2.0.2026";
+		versionAr[]={2,0,2026};
+		author="Silola (2026 Arma 3 2.22 Overhaul)";
 		magazines[]={};
 		ammo[]={};
+	};
+};
+class CfgFunctions
+{
+	class xCam
+	{
+		class Core
+		{
+			file="\xCam\xCam\data";
+			class postInit
+			{
+				postInit=1;
+			};
+		};
 	};
 };
 class CfgMods
@@ -9832,25 +9843,25 @@ class CfgMods
 	class Mod_Base;
 	class xCam: Mod_Base
 	{
-		name="X-Cam v1.05, the 3D object placement tool";
+		name="X-Cam 2026 (Arma 3 2.22)";
 		logo="\xCam\xCam\xcamlogo.paa";
 		logoOver="\xCam\xCam\xcamlogo.paa";
 		picture="\xCam\xCam\xcamlogo.paa";
-		tooltip="X-Cam, the 3D object placement tool";
-		tooltipOwned="X-Cam, the 3D object placement tool Owned";
-		action="http://forums.bistudio.com/showthread.php?190508-X-Cam-1-0-for-Arma-3-released";
-		overview="X-Cam is an in-game 3D object placement tool with many different functions. All these functions make it much easier to place objects on any terrain.";
+		tooltip="X-Cam 2026, the 3D object placement tool";
+		tooltipOwned="X-Cam 2026 (Arma 3 2.22 Overhaul)";
+		action="https://github.com/Ni1kko";
+		overview="Modernized 2026 Arma 3 2.22 overhaul of Silola's X-Cam 3D object placement tool with zero external DLL dependencies, native HashMap/profileNamespace storage, Eden v54 and SQF 2.22 exporters, and live 3D scaling.";
 		overviewPicture="\xCam\xCam\xcamlogo.paa";
-		hideName=1;
+		hideName=0;
 		hidePicture=0;
-		author="Silola";
+		author="Silola (2026 Overhaul by Ni1kko)";
 	};
 };
 class CfgVehicleClasses
 {
 	class xCam_Source
 	{
-		displayName="xCam";
+		displayName="xCam 2026";
 	};
 };
 class CfgVehicles
@@ -9858,7 +9869,7 @@ class CfgVehicles
 	class Logic;
 	class xCam_Source_Intern: Logic
 	{
-		displayName="xCam_Init";
+		displayName="xCam_Init (Legacy Optional)";
 		vehicleClass="xCam_Source";
 		class EventHandlers
 		{

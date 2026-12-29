@@ -120,7 +120,7 @@ class SIL_Slider
     coloractive[] = { 1, 0, 0, 0.5 };
 	colorText[] = {0,0,0,1};
 	colorBackground[] = {0,0,0,0};
-	font = "PuristaLight";
+	font = "RobotoCondensed";
 	sizeEx = 0.020;
 };
 class SIL_vSlider
@@ -132,7 +132,7 @@ class SIL_vSlider
     coloractive[] = { 1, 0, 0, 0.5 };
 	colorText[] = {0,0,0,1};
 	colorBackground[] = {0,0,0,0};
-	font = "PuristaLight";
+	font = "RobotoCondensed";
 	sizeEx = 0.020;
 };
 class SIL_RscActiveText

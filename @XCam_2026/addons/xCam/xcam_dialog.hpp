@@ -230,7 +230,7 @@ class xCam_Dlg
 		y = (0 * SafeZoneH + SafeZoneY);
 		w = (1.2 * SafeZoneW);
 		h = (1 * SafeZoneH);
-		text = "X-CAM [Version 1.05]";
+		text = "X-CAM 2026 [Arma 3 2.22]";
 		colorText[] = {1,1,1,1};
 		colorBackground[] = {0.3,0.3,0.3,1};
 	};
@@ -1705,7 +1705,7 @@ class xCam_Dlg
 	{
 		idc = 43;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1720,7 +1720,7 @@ class xCam_Dlg
 	{
 		idc = 44;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1735,7 +1735,7 @@ class xCam_Dlg
 	{
 		idc = 45;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1750,7 +1750,7 @@ class xCam_Dlg
 	{
 		idc = 46;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1765,7 +1765,7 @@ class xCam_Dlg
 	{
 		idc = 47;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1805,7 +1805,7 @@ class xCam_Dlg
 	{
 		idc = 49;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1820,7 +1820,7 @@ class xCam_Dlg
 	{
 		idc = 50;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1835,7 +1835,7 @@ class xCam_Dlg
 	{
 		idc = 51;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1850,7 +1850,7 @@ class xCam_Dlg
 	{
 		idc = 52;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1891,7 +1891,7 @@ class xCam_Dlg
 	{
 		idc = 54;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1906,7 +1906,7 @@ class xCam_Dlg
 	{
 		idc = 55;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1921,7 +1921,7 @@ class xCam_Dlg
 	{
 		idc = 56;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1936,7 +1936,7 @@ class xCam_Dlg
 	{
 		idc = 57;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1976,7 +1976,7 @@ class xCam_Dlg
 	{
 		idc = 59;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -1991,7 +1991,7 @@ class xCam_Dlg
 	{
 		idc = 60;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2006,7 +2006,7 @@ class xCam_Dlg
 	{
 		idc = 61;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2021,7 +2021,7 @@ class xCam_Dlg
 	{
 		idc = 62;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2062,7 +2062,7 @@ class xCam_Dlg
 	{
 		idc = 64;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2077,7 +2077,7 @@ class xCam_Dlg
 	{
 		idc = 65;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2092,7 +2092,7 @@ class xCam_Dlg
 	{
 		idc = 66;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2107,7 +2107,7 @@ class xCam_Dlg
 	{
 		idc = 67;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2148,7 +2148,7 @@ class xCam_Dlg
 	{
 		idc = 89;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2165,7 +2165,7 @@ class xCam_Dlg
 	{
 		idc = 90;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2181,7 +2181,7 @@ class xCam_Dlg
 	{
 		idc = 91;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.015;text = "";
 		colorText[] = {1,1,1,1};
 		x = (0.979 * SafeZoneW + SafeZoneX);
@@ -2381,7 +2381,7 @@ class xCam_Dlg
 	{
 		idc = 72;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "1";
 		x = (0.698 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2393,7 +2393,7 @@ class xCam_Dlg
 	{
 		idc = 73;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "2";
 		x = (0.705 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2405,7 +2405,7 @@ class xCam_Dlg
 	{
 		idc = 74;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "3";
 		x = (0.712 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2417,7 +2417,7 @@ class xCam_Dlg
 	{
 		idc = 75;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "4";
 		x = (0.719 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2429,7 +2429,7 @@ class xCam_Dlg
 	{
 		idc = 84;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "5";
 		x = (0.726 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2441,7 +2441,7 @@ class xCam_Dlg
 	{
 		idc = 85;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "6";
 		x = (0.733 * SafeZoneW + SafeZoneX);
 		y = (0.0105 * SafeZoneH + SafeZoneY);
@@ -2713,7 +2713,7 @@ class xCam_Dlg
 	{
 		idc = 101; 
 		text = "";
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		x = (0.852 * SafeZoneW + SafeZoneX);
 		y = (0.102 * SafeZoneH + SafeZoneY);
 		w = (0.076 * SafeZoneW);
@@ -2731,7 +2731,7 @@ class xCam_Dlg
 	{
 		idc = 102;
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "";
 		colorText[] = {1,1,1,1};
 		colorBackground[] = {1,1,1,1};
@@ -2744,7 +2744,7 @@ class xCam_Dlg
 	{
 		idc = 103; 
 		style = SIL_ST_CENTER;
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.016;text = "[0,0,0,1]";
 		colorText[] = {0,0,0,1};
 		colorBackground[] = {1,1,1,0.2};
@@ -2795,7 +2795,7 @@ class xCam_Dlg
 	{
 		idc = 108; 
 		text = "";
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		x = (0.852 * SafeZoneW + SafeZoneX);
 		y = (0.132 * SafeZoneH + SafeZoneY);
 		w = (0.076 * SafeZoneW);
@@ -3760,7 +3760,7 @@ class xCam_Dlg
 		y = (0.055 * SafeZoneH + SafeZoneY);
 		w = (0.046 * SafeZoneW);
 		h = (0.02 * SafeZoneH); 
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.0215; 
 		style = SIL_ST_CENTER;
 		text = "UNI";
@@ -3775,7 +3775,7 @@ class xCam_Dlg
 		y = (0.055 * SafeZoneH + SafeZoneY);
 		w = (0.046 * SafeZoneW);
 		h = (0.02 * SafeZoneH); 
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.0215;
 		style = SIL_ST_CENTER;
 		text = "VEH";
@@ -3790,7 +3790,7 @@ class xCam_Dlg
 		y = (0.055 * SafeZoneH + SafeZoneY);
 		w = (0.046 * SafeZoneW);
 		h = (0.02 * SafeZoneH); 
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.0215;
 		style = SIL_ST_CENTER;
 		text = "OBJ";
@@ -3848,7 +3848,7 @@ class xCam_Dlg
 		y = (0.055 * SafeZoneH + SafeZoneY);
 		w = (0.0375 * SafeZoneW);
 		h = (0.02 * SafeZoneH);
-		font = "PuristaLight";
+		font = "RobotoCondensed";
 		sizeEx = SafeZoneH * 0.0215;
 		style = SIL_ST_CENTER;
 		text = "SET";
