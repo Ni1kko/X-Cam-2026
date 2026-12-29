@@ -57,12 +57,12 @@ else
 {
 	if(xCam_Preload_Mode == 0) then
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = _name} else {_input = format["%1\%2",(xCam_Edit_Values select 14),_name]};
+		if((xCam_Edit_Values select 14) in ["","default"]) then {_input = _name} else {_input = format["%1\%2",(xCam_Edit_Values select 14),_name]};
 		_database = [xCam_Cur_Obj_Group];
 	}
 	else
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = format["%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\%2_(%3 projects)",(xCam_Edit_Values select 14),_name,count xCam_Active_Projects]};
+		if((xCam_Edit_Values select 14) in ["","default"]) then {_input = format["%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\%2_(%3 projects)",(xCam_Edit_Values select 14),_name,count xCam_Active_Projects]};
 		{_database set[(count _database),format["%1_%2_0",xCam_World,_x]]} foreach xCam_Active_Projects;
 	};
 	xCam_Button_Action = 0;_string = (ctrlText 1504);

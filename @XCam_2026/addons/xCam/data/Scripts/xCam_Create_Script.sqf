@@ -1,9 +1,3 @@
-//////////////////////////////////
-//    X-Cam (Arma 3) Version 1.05
-//    Script by Silola
-//    silola@freenet.de
-//////////////////////////////////
-
 disableSerialization;
 private ["_string","_data","_pos","_dir","_asl","_array","_se","_check","_input","_i","_action","_name","_sst","_ica","_entry","_isDB","_e","_initArray","_ctrlPosC","_ctrlPosD","_database","_d","_dGroup"];
 
@@ -11,11 +5,12 @@ _string = "";_pos = [];_dir = 0;_asl = 0;_data = [];_array = [];_se = true;_sst 
 _i = 1;_action = true;_input = "";_check = "";_ctrlPosC = [];_ctrlPosD = [];
 
 _name = xCam_Cur_Obj_Group call xCam_fCutName;
+private _basePath = xCam_Edit_Values select 14;
 
 {ctrlshow [_x, false];ctrlenable [_x, false]}foreach [1498,1507,1508,1509,1510,1511,1512,2028,1858,1859,2029];
 ctrlshow [2750, true];ctrlenable [2750, true];
 {ctrlshow [_x, true];ctrlenable [_x, true]}foreach [1499,1500,1501,1502,1503,1504,1505,1506,2027,1856,1857,2030];
-ctrlSetText[2027, " Create script file ..."];
+ctrlSetText[2027, " Create Arma 3 2.22 script file ..."];
 ctrlSetText[1504, "enablesimulation 'true' for each object"];
 {[_x,0,1] spawn xCam_fShowHideList} foreach [0,1,2,3,4];
 
@@ -57,13 +52,13 @@ else
 {
 	if(xCam_Preload_Mode == 0) then
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = format["script_%1",_name]} else {_input = format["%1\script_%2",(xCam_Edit_Values select 14),_name]};
+		if (_basePath in ["", "default"]) then {_input = format["script_%1",_name]} else {_input = format["%1\script_%2",_basePath,_name]};
 		_database = [xCam_Cur_Obj_Group];
 	}
 	else
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = format["script_%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\script_%2_(%3 projects)",(xCam_Edit_Values select 14),_name,count xCam_Active_Projects]};
-		{_database set[(count _database),format["%1_%2_0",xCam_World,_x]]} foreach xCam_Active_Projects;
+		if (_basePath in ["", "default"]) then {_input = format["script_%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\script_%2_(%3 projects)",_basePath,_name,count xCam_Active_Projects]};
+		{_database pushBack format["%1_%2_0",xCam_World,_x]} foreach xCam_Active_Projects;
 	};
 	xCam_Button_Action = 0;
 	{ctrlenable [_x, false]}foreach [1502,1503];
@@ -79,69 +74,102 @@ else
 	if(_string in ["enablesimulation 'false' for each object","enablesimulation 'true' for each object"]) then
 	{
 		if(_string == "enablesimulation 'false' for each object") then {_se = false};
-		sleep 0.3;
-					
-_data = format
-["private [""_obj"",""_dat"",""_cString"",""_adString""];
+		sleep 0.2;
 
-_obj = objNull;_dat = [];_adString = ""CAN_COLLIDE"";
-_cString = {_obj = createVehicle [(_dat select 0), call compile (_dat select 1), [], 0, _adString];if((_dat select 4) == 0) then {_obj enableSimulation false};_obj setdir (_dat select 2);if((_dat select 3) == -100) then {_obj setposATL (call compile (_dat select 1))} else {_obj setposASL [((call compile (_dat select 1)) select 0),((call compile (_dat select 1)) select 1),(_dat select 3)]};if((_dat select 5) == 0) then {_obj setVectorUp [0,0,1]} else {_obj setVectorUp (surfacenormal (getPosATL _obj))};if(count (_dat select 6) > 0) then {{call _x} foreach (_dat select 6)}};
-"];
+		[] call KK_fnc_makeFile;
 
-formatText ["%1", _data] call KK_fnc_makeFile;
+		private _header = "if (!isServer) exitWith {};
+private _xCamObjects = [";
+		formatText ["%1", _header] call KK_fnc_makeFile;
 
-		while{_d < count _database} do
+		private _rows = [];
+		while {_d < count _database} do
 		{
 			_dGroup = (_database select _d);
 			{
-				if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
+				private _rawObjData = _x getVariable "xCamObjData";
+				if (!isNil "_rawObjData" && {(_x getVariable ["xCamCreated", ""]) isNotEqualTo "2"}) then
 				{
-					if(!(format["%1",(_x getvariable "xCamCreated")] == "2")) then
+					_data = call compile _rawObjData;
+					private _rawPos = call compile (_data select 0);
+					private _aslVal = call compile (_x getVariable ["xCamAslVal", "-100"]);
+					private _slopeVal = call compile (_x getVariable ["xCamSlopeVal", "0"]);
+					private _scaleVal = call compile (_x getVariable ["xCamScaleVal", "1"]);
+					private _pitchArr = call compile (_x getVariable ["xCamPitchVal", "[0,0,0]"]);
+					private _simModeRaw = _x getVariable ["xCamSimMode", "1"];
+
+					if (_se && {_simModeRaw isNotEqualTo "0"}) then { _sst = 1 } else { _sst = 0 };
+
+					_ica = [];
+					private _rawInit = _x getVariable "xCamInitLine";
+					if (!isNil "_rawInit" && {_rawInit isEqualType ""} && {_rawInit isNotEqualTo ""}) then
 					{
-						_data = call compile (_x getvariable "xCamObjData");_ica = [];
-						if(format["%1",(_x getvariable "xCamSimMode")] in ["<null>","any"]) then
-						{
-							if(_se) then {_sst = 1} else {_sst = 0};
-						}
-						else
-						{
-							if(_se) then
-							{
-								if(format["%1",(_x getvariable "xCamSimMode")] == "0") then {_sst = 0} else {_sst = 1};
-							}
-							else
-							{
-								_sst = 0;
-							};
-						};
-						if(!(format["%1",(_x getvariable "xCamInitLine")] in ["<null>","any"])) then
-						{
-							_ica = (call compile (_x getvariable "xCamInitLine"));
-						};
-						_array = [(typeof _x),(_data select 0),(_data select 1),(call compile (_x getvariable "xCamAslVal")),_sst,(call compile (_x getvariable "xCamSlopeVal")),_ica];
-						_string = format["_dat = %1;call _cString;",_array];
-						ctrlSetText[1504, str(_array)];ctrlSetText[2027, " Export script file ..."];
-						formatText ["%1", _string] call KK_fnc_makeFile;
+						_ica = call compile _rawInit;
+						if (isNil "_ica" || {!(_ica isEqualType [])}) then { _ica = []; };
 					};
+
+					private _pitchPair = if (_pitchArr isEqualType [] && {count _pitchArr >= 2}) then { [_pitchArr select 0, _pitchArr select 1] } else { [0, 0] };
+					_array = [typeOf _x, _rawPos, _data select 1, _aslVal, _sst, _slopeVal, _scaleVal, _pitchPair, _ica];
+					_rows pushBack (format ["    %1", _array]);
+					ctrlSetText [1504, typeOf _x];
+					ctrlSetText [2027, format [" Export 2.22 SQF ... %1", count _rows]];
 				};
-			}	foreach (call compile _dGroup);
+			} forEach (missionNamespace getVariable [_dGroup, []]);
 			_d = _d + 1;
 		};
-		
-		_check = format["%1.sqf",_input] call KK_fnc_makeFile;
-		
-		if(!(_check == "OK")) then
+
+		private _rowCount = count _rows;
 		{
-			while{_action} do
+			private _sep = if (_forEachIndex < (_rowCount - 1)) then { "," } else { "" };
+			formatText ["%1%2", _x, _sep] call KK_fnc_makeFile;
+		} forEach _rows;
+
+		private _footer = "];
+
+{
+    _x params [""_type"", ""_pos"", ""_dir"", ""_asl"", ""_sim"", ""_slope"", ""_scale"", ""_pb"", ""_inits""];
+    private _obj = createVehicle [_type, _pos, [], 0, ""CAN_COLLIDE""];
+    _obj setDir _dir;
+    if (_asl == -100) then {
+        _obj setPosATL _pos;
+    } else {
+        _obj setPosASL [_pos select 0, _pos select 1, _asl];
+    };
+    if ((_pb select 0) != 0 || {(_pb select 1) != 0}) then {
+        [_obj, _pb select 0, _pb select 1] call BIS_fnc_setPitchBank;
+    } else {
+        if (_slope == 0) then {
+            _obj setVectorUp [0, 0, 1];
+        } else {
+            _obj setVectorUp (surfaceNormal (getPosATL _obj));
+        };
+    };
+    if (_scale > 0.01 && {_scale != 1}) then {
+        _obj setObjectScale _scale;
+    };
+    if (_sim == 0) then {
+        _obj enableSimulationGlobal false;
+    };
+    if (count _inits > 0) then {
+        { _obj call _x; } forEach _inits;
+    };
+} forEach _xCamObjects;";
+		formatText ["%1", _footer] call KK_fnc_makeFile;
+
+		_check = format ["%1.sqf", _input] call KK_fnc_makeFile;
+
+		if (!(_check == "OK")) then
+		{
+			while {_action} do
 			{
-				_check = format["%1(%2).sqf",_input,_i] call KK_fnc_makeFile;
-				if(!(_check == "OK")) then {_i = _i + 1} else {_action = false};
-				if(_i > 100) then {_action = false;[87,1] spawn xCam_fMessageBox;hintc "Output Error"};
+				_check = format ["%1(%2).sqf", _input, _i] call KK_fnc_makeFile;
+				if (!(_check == "OK")) then {_i = _i + 1} else {_action = false};
+				if (_i > 100) then {_action = false;[87,1] spawn xCam_fMessageBox;hintc "Output Error"};
 			};
 		};
-		
+
 		[] call KK_fnc_makeFile;
-		
+
 		ctrlshow [2750, false];ctrlenable [2750, false];
 		sleep 0.3;
 		{ctrlenable [_x, true]} foreach [1512,1513,1504,1502,1503,1856,1857];

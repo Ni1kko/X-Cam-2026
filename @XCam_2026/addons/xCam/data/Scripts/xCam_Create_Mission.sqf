@@ -1,9 +1,3 @@
-//////////////////////////////////
-//    X-Cam (Arma 3) Version 1.05
-//    Script by Silola
-//    silola@freenet.de
-//////////////////////////////////
-
 disableSerialization;
 private ["_string","_data","_pos","_dir","_asl","_array","_se","_check","_input","_i","_action","_name","_slope","_sst","_ica","_entry","_isDB","_e","_ist","_ctrlPosC","_ctrlPosD","_database","_d","_dGroup","_fi","_fc"];
 
@@ -12,19 +6,20 @@ _i = 1;_action = true;_input = "";_check = "";_ctrlPosC = [];_ctrlPosD = [];
 
 _name = xCam_Cur_Obj_Group call xCam_fCutName;
 
-if((xCam_Edit_Values select 14) == "default") then
+private _basePath = xCam_Edit_Values select 14;
+if (_basePath in ["", "default"]) then
 {
-	_input = format["mission_%1",_name];
+	_input = format ["mission_%1", _name];
 }
 else
 {
-	_input = format["%1\mission_%2",(xCam_Edit_Values select 14),_name];
+	_input = format ["%1\mission_%2", _basePath, _name];
 };
 
 {ctrlshow [_x, false];ctrlenable [_x, false]}foreach [1498,1507,1508,1509,1510,1511,1512,2028,1858,1859,2029];
 ctrlshow [2750, true];ctrlenable [2750, true];
 {ctrlshow [_x, true];ctrlenable [_x, true]}foreach [1499,1500,1501,1502,1503,1504,1505,1506,2027,1856,1857,2030];
-ctrlSetText[2027, " Create mission file ..."];
+ctrlSetText[2027, " Create Eden (v54) mission file ..."];
 ctrlSetText[1504, "enablesimulation 'true' for each object"];
 {[_x,0,1] spawn xCam_fShowHideList} foreach [0,1,2,3,4];
 
@@ -66,14 +61,13 @@ else
 {
 	if(xCam_Preload_Mode == 0) then
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = format["mission_%1",_name]} else {_input = format["%1\mission_%2",(xCam_Edit_Values select 14),_name]};
-		_database = [xCam_Cur_Obj_Group];_fc = (count (call compile xCam_Cur_Obj_Group));
+		if (_basePath in ["", "default"]) then {_input = format["mission_%1",_name]} else {_input = format["%1\mission_%2",_basePath,_name]};
+		_database = [xCam_Cur_Obj_Group];
 	}
 	else
 	{
-		if((xCam_Edit_Values select 14) == "default") then {_input = format["mission_%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\mission_%2_(%3 projects)",(xCam_Edit_Values select 14),_name,count xCam_Active_Projects]};
-		{_database set[(count _database),format["%1_%2_0",xCam_World,_x]]} foreach xCam_Active_Projects;
-		{_fc = _fc + (count (call compile _x))} foreach _database;
+		if (_basePath in ["", "default"]) then {_input = format["mission_%1_(%2 projects)",_name,count xCam_Active_Projects]} else {_input = format["%1\mission_%2_(%3 projects)",_basePath,_name,count xCam_Active_Projects]};
+		{_database pushBack format["%1_%2_0",xCam_World,_x]} foreach xCam_Active_Projects;
 	};
 	xCam_Button_Action = 0;
 	{ctrlenable [_x, false]}foreach [1502,1503];
@@ -89,160 +83,201 @@ else
 	if(_string in ["enablesimulation 'false' for each object","enablesimulation 'true' for each object"]) then
 	{
 		if(_string == "enablesimulation 'false' for each object") then {_se = false};
-		sleep 0.3;
+		sleep 0.2;
 
-_data = format
-["version=12;
+		private _exportObjs = [];
+		private _addonSet = createHashMap;
+		private _addonsList = [];
+
+		{
+			private _grpObjs = missionNamespace getVariable [_x, []];
+			{
+				private _rawObjData = _x getVariable "xCamObjData";
+				if (!isNil "_rawObjData" && {(_x getVariable ["xCamCreated", ""]) isNotEqualTo "2"}) then {
+					_exportObjs pushBack _x;
+					private _srcAddons = configSourceAddonList (configFile >> "CfgVehicles" >> (typeOf _x));
+					{
+						if !(_x in _addonSet) then {
+							_addonSet set [_x, true];
+							_addonsList pushBack _x;
+						};
+					} forEach _srcAddons;
+				};
+			} forEach _grpObjs;
+		} forEach _database;
+
+		_fc = count _exportObjs;
+		private _addonsSqm = (_addonsList apply { format ["\t""%1""", _x] }) joinString ("," + toString [13, 10]);
+
+		[] call KK_fnc_makeFile;
+
+		_data = format [
+"version=54;
+class EditorData
+{
+	moveGridStep=1;
+	angleGridStep=0.2617994;
+	scaleGridStep=1;
+	autoGroupingDist=10;
+	toggles=1;
+	class ItemIDProvider
+	{
+		nextID=%1;
+	};
+};
+binarizationWanted=0;
+sourceName=""%2"";
+addons[]=
+{
+%3
+};
+class AddonsMetaData
+{
+	class List
+	{
+		items=0;
+	};
+};
+randomSeed=13763187;
+class ScenarioData
+{
+	author=""X-Cam 2026"";
+};
 class Mission
 {
-	addOns[]=
-	{
-	};
-	addOnsAuto[]=
-	{
-	};
-	randomSeed=13763187;
 	class Intel
 	{
-		timeOfChanges=0;startWeather=0;startWind=0;startWaves=0;forecastWeather=0;forecastWind=0;forecastWaves=0;forecastLightnings=0;year=2035;day=1;hour=12;minute=0;startFogDecay=0;forecastFogDecay=0;
+		timeOfChanges=1800.0002;
+		startWeather=0;
+		startWind=0;
+		startWaves=0;
+		forecastWeather=0;
+		forecastWind=0;
+		forecastWaves=0;
+		forecastLightnings=0;
+		year=2035;
+		day=1;
+		hour=12;
+		minute=0;
+		startFogDecay=0;
+		forecastFogDecay=0;
 	};
-	class Vehicles
+	class Entities
 	{
-		items=%1;",_fc];
+		items=%4;",
+			_fc + 1,
+			_name,
+			_addonsSqm,
+			_fc
+		];
+		formatText ["%1", _data] call KK_fnc_makeFile;
 
-formatText ["%1", _data] call KK_fnc_makeFile;
-
-	while{_d < count _database} do
-	{
-		_dGroup = (_database select _d);
 		{
-			if(!(format["%1",(_x getvariable "xCamObjData")] in ["<null>","any"])) then
-			{
-				if(!(format["%1",(_x getvariable "xCamCreated")] == "2")) then
-				{
-					_data = call compile (_x getvariable "xCamObjData");_ica = "";_ist = "";
-					if(format["%1",(_x getvariable "xCamSimMode")] in ["<null>","any"]) then
-					{
-						if(_se) then {_sst = "this enableSimulation true"} else {_sst = "this enableSimulation false"};
-					}
-					else
-					{
-						if(_se) then
-						{
-							if(format["%1",(_x getvariable "xCamSimMode")] == "0") then {_sst = "this enableSimulation false"} else {_sst = "this enableSimulation true"};
-						}
-						else
-						{
-							_sst = "this enableSimulation false";
-						};
-					};
-					if(!(format["%1",(_x getvariable "xCamInitLine")] in ["<null>","any"])) then
-					{
-						_ica = (_x getvariable "xCamInitLine");
-					};
-					if((call compile (_x getvariable "xCamAslVal")) == -100) then
-					{
-						if((call compile (_x getvariable "xCamSlopeVal")) == 0) then {_slope = "this setVectorUp [0,0,1]"} else {_slope = "this setVectorUp (surfacenormal (getPosATL this))"};
-						_new = [((call compile (_data select 0)) select 0),((call compile (_data select 0)) select 1) + (xCam_Edit_Values select 12),((call compile (_data select 0)) select 2)];
-						_array = [(typeof _x),_new call KK_fPositionToString,(_data select 1),0];
-						_pos = [(_array select 1)] call xCam_fSplitPosition;
-						_asl = format["this setposATL [%1,%2,%3]",(_pos select 0),(_pos select 1),(_pos select 2)];
-					}
-					else
-					{
-						_slope = "this setVectorUp [0,0,1]";
-						_new = [((call compile (_data select 0)) select 0),((call compile (_data select 0)) select 1) + (xCam_Edit_Values select 12),((getposATL _x) select 2)];
-						_array = [(typeof _x),_new call KK_fPositionToString,(_data select 1),0];
-						_pos = [(_array select 1)] call xCam_fSplitPosition;
-						_asl = format["this setposASL [%1,%2,%3]",(_pos select 0),(_pos select 1),(call compile (_x getvariable "xCamAslVal"))];
-					};
-					if(_ica == "") then
-					{
-_string = format
-["		class Item%1{position[]={%2,%3,%4};azimut=%7;offsetY=%3;id=%5;side=""EMPTY"";vehicle=""%6"";skill=0.60000002;init=""%10;this setdir %7;%8;%9"";};",(_foreachIndex + _fi),(_pos select 0),(_pos select 2),(_pos select 1),((_foreachIndex + _fi) + 1),(_array select 0),(_array select 2),_asl,_slope,_sst];
-					ctrlSetText[1504, str(_array)];ctrlSetText[2027, " Export mission file ..."];
-					formatText ["%1", _string] call KK_fnc_makeFile;
-					}
-					else
-					{
-						_ist = toArray(_ica);
-						{if(_x == 124) then {_ist set[_foreachIndex, 59]}} foreach _ist;
-						_entry = toString(_ist);
-						
-_string = format
-["		class Item%1{position[]={%2,%3,%4};azimut=%7;offsetY=%3;id=%5;side=""EMPTY"";vehicle=""%6"";skill=0.60000002;init=""%10;this setdir %7;%8;%9;%11"";};",(_foreachIndex + _fi),(_pos select 0),(_pos select 2),(_pos select 1),((_foreachIndex + _fi) + 1),(_array select 0),(_array select 2),_asl,_slope,_sst,_entry];
-					ctrlSetText[1504, str(_array)];ctrlSetText[2027, " Export mission file ..."];
-					formatText ["%1", _string] call KK_fnc_makeFile;
-					};
+			private _obj = _x;
+			private _idx = _forEachIndex;
+			_data = call compile (_obj getVariable "xCamObjData");
+			private _rawPos = call compile (_data select 0);
+			private _yawDeg = _data select 1;
+			private _aslVal = call compile (_obj getVariable ["xCamAslVal", "-100"]);
+			private _slopeVal = call compile (_obj getVariable ["xCamSlopeVal", "0"]);
+			private _scaleVal = call compile (_obj getVariable ["xCamScaleVal", "1"]);
+			private _pitchArr = call compile (_obj getVariable ["xCamPitchVal", "[0,0,0]"]);
+			private _simModeRaw = _obj getVariable ["xCamSimMode", "1"];
+
+			private _simEnabled = _se;
+			if (_se && {_simModeRaw isEqualTo "0"}) then { _simEnabled = false; };
+
+			private _posX = (_rawPos select 0);
+			private _posY = (_rawPos select 1) + (xCam_Edit_Values select 12);
+			private _posASL = getPosASL _obj;
+			private _posZ = if (_aslVal == -100) then { _posASL select 2 } else { _aslVal };
+
+			private _pitchDeg = if (_pitchArr isEqualType [] && {count _pitchArr >= 2}) then { _pitchArr select 0 } else { 0 };
+			private _bankDeg = if (_pitchArr isEqualType [] && {count _pitchArr >= 2}) then { _pitchArr select 1 } else { 0 };
+
+			private _initParts = [];
+			if (_scaleVal isEqualType 0 && {_scaleVal > 0.01} && {_scaleVal != 1}) then {
+				_initParts pushBack format ["this setObjectScale %1", _scaleVal];
+			};
+			if (_pitchDeg != 0 || {_bankDeg != 0}) then {
+				_initParts pushBack format ["[this,%1,%2] call BIS_fnc_setPitchBank", _pitchDeg, _bankDeg];
+			} else {
+				if (_aslVal == -100 && {_slopeVal == 1}) then {
+					_initParts pushBack "this setVectorUp (surfaceNormal (getPosATL this))";
 				};
 			};
-		}	foreach (call compile _dGroup);
-		_d = _d + 1;_fi = _fi + (count (call compile _dGroup));
-	};
-		
-_string = format
-["	};
-};
-class Intro
-{
-	addOns[]=
-	{
-	};
-	addOnsAuto[]=
-	{
-	};
-	randomSeed=13763187;
-	class Intel
-	{
-		timeOfChanges=0;startWeather=0;startWind=0;startWaves=0;forecastWeather=0;forecastWind=0;forecastWaves=0;forecastLightnings=0;year=2035;day=1;hour=12;minute=0;startFogDecay=0;forecastFogDecay=0;
-	};
-};
-class OutroWin
-{
-	addOns[]=
-	{
-	};
-	addOnsAuto[]=
-	{
-	};
-	randomSeed=13763187;
-	class Intel
-	{
-		timeOfChanges=0;startWeather=0;startWind=0;startWaves=0;forecastWeather=0;forecastWind=0;forecastWaves=0;forecastLightnings=0;year=2035;day=1;hour=12;minute=0;startFogDecay=0;forecastFogDecay=0;
-	};
-};
-class OutroLoose
-{
-	addOns[]=
-	{
-	};
-	addOnsAuto[]=
-	{
-	};
-	randomSeed=13763187;
-	class Intel
-	{
-		timeOfChanges=0;startWeather=0;startWind=0;startWaves=0;forecastWeather=0;forecastWind=0;forecastWaves=0;forecastLightnings=0;year=2035;day=1;hour=12;minute=0;startFogDecay=0;forecastFogDecay=0;
-	};
-};
-"];
 
-formatText ["%1", _string] call KK_fnc_makeFile;	
-		
-		_check = format["%1.sqm",_input] call KK_fnc_makeFile;
-		
-		if(!(_check == "OK")) then
+			private _rawInit = _obj getVariable "xCamInitLine";
+			if (!isNil "_rawInit" && {_rawInit isEqualType ""} && {_rawInit isNotEqualTo ""}) then {
+				private _chars = toArray _rawInit;
+				{ if (_x == 124) then { _chars set [_forEachIndex, 59]; }; } forEach _chars;
+				private _cleanInit = (toString _chars) splitString """" joinString """""";
+				_initParts pushBack _cleanInit;
+			};
+
+			private _attrLines = [];
+			if !(_simEnabled) then {
+				_attrLines pushBack "				disableSimulation=1;";
+			};
+			if (count _initParts > 0) then {
+				_attrLines pushBack format ["				init=""%1;"";", _initParts joinString ";"];
+			};
+			private _attrBlock = _attrLines joinString (toString [13, 10]);
+
+			private _flags = if (_aslVal == -100 && {_slopeVal == 1}) then { 5 } else { 4 };
+			private _itemStr = format [
+"		class Item%1
 		{
-			while{_action} do
+			dataType=""Object"";
+			class PositionInfo
 			{
-				_check = format["%1(%2).sqm",_input,_i] call KK_fnc_makeFile;
-				if(!(_check == "OK")) then {_i = _i + 1} else {_action = false};
-				if(_i > 100) then {_action = false;[87,1] spawn xCam_fMessageBox;hintc "Output Error"};
+				position[]={%2,%3,%4};
+				angles[]={%5,%6,%7};
+			};
+			side=""Empty"";
+			flags=%8;
+			class Attributes
+			{
+%9
+			};
+			id=%10;
+			type=""%11"";
+		};",
+				_idx,
+				_posX,
+				_posZ,
+				_posY,
+				rad _pitchDeg,
+				rad _yawDeg,
+				rad _bankDeg,
+				_flags,
+				_attrBlock,
+				_idx + 1,
+				typeOf _obj
+			];
+
+			ctrlSetText [1504, typeOf _obj];
+			ctrlSetText [2027, format [" Export Eden v54 ... %1 / %2", _idx + 1, _fc]];
+			formatText ["%1", _itemStr] call KK_fnc_makeFile;
+		} forEach _exportObjs;
+
+		formatText ["%1", "	};
+};"] call KK_fnc_makeFile;
+
+		_check = format ["%1.sqm", _input] call KK_fnc_makeFile;
+
+		if (!(_check == "OK")) then
+		{
+			while {_action} do
+			{
+				_check = format ["%1(%2).sqm", _input, _i] call KK_fnc_makeFile;
+				if (!(_check == "OK")) then {_i = _i + 1} else {_action = false};
+				if (_i > 100) then {_action = false;[87,1] spawn xCam_fMessageBox;hintc "Output Error"};
 			};
 		};
-		
+
 		[] call KK_fnc_makeFile;
-		
+
 		ctrlshow [2750, false];ctrlenable [2750, false];
 		sleep 0.3;
 		{ctrlenable [_x, true]} foreach [1512,1513,1504,1502,1503,1856,1857];
